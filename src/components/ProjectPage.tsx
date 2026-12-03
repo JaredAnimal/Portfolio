@@ -12,7 +12,7 @@ import { dartRobotLinks } from '../projectDetails'
 import './ProjectPage.css'
 
 export type ProjectPageId = ProjectKind | 'dart-robot' | PickleballProjectId
-export const projectHref = (id: ProjectPageId) => `#/projects/${id === 'pilight' ? 'brightlight' : id}`
+export const projectHref = (id: ProjectPageId) => `#/projects/${id === 'pilight' ? 'music-matrix' : id}`
 export function projectTitle(id: ProjectPageId) { return projects.find(item => item.id === id)?.title ?? pickleballProjects.find(item => item.id === id)?.title ?? 'Dart-launching robot' }
 type Props = { projectId: ProjectPageId; onOpenMenu?: (projectId: ProjectPageId) => void }
 

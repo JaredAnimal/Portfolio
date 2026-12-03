@@ -34,7 +34,7 @@ type PortfolioRoute = ProjectPageId | 'index' | null
 function readProjectRoute(): PortfolioRoute {
   if (/^#\/projects\/?$/.test(window.location.hash)) return 'index'
   const match = window.location.hash.match(/^#\/projects\/(brightlight|pilight|music-matrix|line-follower|dart-robot|sunflower|wind-turbine|reservation-bot|reservation-sharing)\/?$/)
-  if (match) return (match[1] === 'brightlight' ? 'pilight' : match[1]) as ProjectPageId
+  if (match) return (['brightlight', 'music-matrix'].includes(match[1]) ? 'pilight' : match[1]) as ProjectPageId
   return window.location.hash.startsWith('#/projects/') ? 'index' : null
 }
 function projectMenuSelection(id: ProjectPageId): MenuSelection {

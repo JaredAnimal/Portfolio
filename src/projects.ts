@@ -1,7 +1,7 @@
 import { dartRobotLinks } from './projectDetails'
 import type { ProjectLink, ProjectMetric } from './projectDetails'
 
-export type ProjectKind = 'pilight' | 'line-follower' | 'sunflower' | 'wind-turbine' | 'music-matrix'
+export type ProjectKind = 'pilight' | 'line-follower' | 'sunflower' | 'wind-turbine'
 
 export interface Project {
   id: ProjectKind
@@ -21,41 +21,27 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    id: 'music-matrix',
-    number: '05',
+    id: 'pilight',
+    number: '01',
     title: 'Music Matrix',
     featured: false,
     eyebrow: 'Embedded signal processing',
-    subtitle: 'Live music, translated into a rainbow spectrum.',
-    summary: 'A standalone ESP32 music visualizer that turns microphone input into eight mirrored rainbow bands on a 64 × 64 LED matrix.',
-    tags: ['ESP32', 'Arduino IDE', 'C++', 'FFT'],
+    subtitle: 'Audio-reactive lighting on an ESP32 LED matrix.',
+    summary: 'An ESP32 reactive lighting system that turns live audio into eight mirrored rainbow frequency bands on a 64 × 64 LED matrix.',
+    tags: ['ESP32', 'Arduino IDE', 'C++', 'Python', 'FFT'],
     status: 'In development',
-    metrics: [{ caption: 'LED matrix', value: '64 × 64' }, { caption: 'FFT size', value: '1,024 samples' }],
-    links: [{ label: 'Source code', source: 'music-matrix' }],
-    overview: 'Music Matrix analyzes live microphone input directly on an ESP32 and turns it into a colorful spectrum on a 64 × 64 HUB75 LED panel. Written in C++ for the Arduino IDE, the sketch uses a 1,024-point FFT to group audio into eight frequency bands. Rainbow bars expand above and below the center line, with peak markers and musical pitch references beneath them. The system runs offline, without a computer processing the audio.',
-    contributions: [
-      { title: 'From sound to spectrum', text: 'Continuously sample a MAX9814 analog microphone at a requested 32 kHz, remove the measured DC bias, and apply a Hann window before FFT analysis. Sum power into eight logarithmically spaced frequency bands.' },
-      { title: 'Capture and display', text: 'Keep audio capture and FFT processing on one ESP32 core while the other draws the latest spectrum. Double-buffered panel output, fast rise, slower decay, and held peak markers keep the display responsive.' },
-      { title: 'Tuning the response', text: 'Use a noise gate and cubic response curve to suppress quiet input. Mirrored rainbow bars retain white caps at rest; evenly spaced note labels use stacked sharps. Labels reference band centers rather than detecting individual notes.' },
+    metrics: [
+      { caption: 'Response latency', value: '<50 ms' },
+      { caption: 'Frequency resolution', value: '<2.5 Hz' },
+      { caption: 'LED matrix', value: '64 × 64' },
+      { caption: 'FFT size', value: '1,024 samples' },
     ],
-  },
-  {
-    id: 'pilight',
-    number: '01',
-    title: 'BrightLight',
-    featured: false,
-    eyebrow: 'Signal processing',
-    subtitle: 'ESP32 reactive lighting with FFT analysis.',
-    summary: 'An ESP32-based reactive LED system using Python and FFT analysis to turn frequency information into light.',
-    tags: ['ESP32', 'Python', 'FFT'],
-    status: 'In development',
-    metrics: [{ caption: 'Response latency', value: '<50 ms' }, { caption: 'Frequency resolution', value: '<2.5 Hz' }],
-    links: [{ label: 'Source code' }, { label: 'Demo video' }],
-    overview: 'BrightLight is an ESP32-based reactive LED system. Python code uses fast Fourier transform (FFT) analysis to extract frequency information and control LED behavior.',
+    links: [{ label: 'Source code', source: 'music-matrix' }, { label: 'Demo video' }],
+    overview: 'Music Matrix is an ESP32-based reactive LED lighting system that turns live audio into an animated frequency display. The project combines Python FFT work with Arduino/C++ firmware that handles audio capture, analysis, and rendering directly on the ESP32. Its 64 × 64 HUB75 panel displays eight mirrored rainbow frequency bands, peak markers, and musical pitch references.',
     contributions: [
-      { title: 'Embedded platform', text: 'Developing the reactive LED system around an ESP32 microcontroller.' },
-      { title: 'Frequency analysis', text: 'Writing Python signal-processing code that uses FFT analysis to extract frequency information.' },
-      { title: 'Reactive light', text: 'Using the frequency information to control LED behavior as the system takes shape.' },
+      { title: 'From sound to spectrum', text: 'Use FFT analysis to extract frequency information from audio. The Arduino sketch samples a MAX9814 analog microphone at a requested 32 kHz, removes the measured DC bias, applies a Hann window, and groups a 1,024-point FFT into eight logarithmically spaced bands.' },
+      { title: 'Embedded reactive lighting', text: 'Run audio capture and FFT processing on one ESP32 core while the other draws the latest spectrum. Double-buffered panel output, fast rise, slower decay, and held peak markers translate changing audio into light without a computer processing the audio.' },
+      { title: 'Tuning and testing', text: 'Use bench testing to tune the audio response and display. A noise gate and cubic response curve suppress quiet input, while mirrored rainbow bars retain white caps at rest. Note labels reference band centers rather than detecting individual notes.' },
     ],
   },
   {

@@ -4,7 +4,7 @@ import AxeBuilder from '@axe-core/playwright'
 import { readFile } from 'node:fs/promises'
 
 const projects = [
-  { title: 'BrightLight', path: '#/projects/brightlight' },
+  { title: 'Music Matrix', path: '#/projects/music-matrix' },
   { title: 'PID Line-Following Car', path: '#/projects/line-follower' },
 ]
 const boardParts = ['projects', 'experience', 'transcript', 'about', 'pickleball', 'resume']
@@ -16,7 +16,6 @@ const additionalProjects = [
   { title: pickleballProjects[0], path: '#/projects/reservation-bot' },
   { title: pickleballProjects[1], path: '#/projects/reservation-sharing' },
   { title: 'Wind turbine', path: '#/projects/wind-turbine' },
-  { title: 'Music Matrix', path: '#/projects/music-matrix' },
 ]
 const allProjects = [...projects, ...additionalProjects]
 const featuredProjects = allProjects.filter(project => ['#/projects/dart-robot', '#/projects/wind-turbine'].includes(project.path))
@@ -93,7 +92,7 @@ async function expectProjectFacts(page: Page, title: string) {
   }
   await expect(main).toContainText('ESP32')
   await expect(main).not.toContainText(supersededClaims)
-  if (title === 'BrightLight') {
+  if (title === 'Music Matrix') {
     await expect(main).toContainText('Python')
     await expect(main).toContainText(/FFT/)
   } else {
@@ -119,7 +118,7 @@ async function expectProjectSubmenu(page: Page, title: string) {
   }
   await expect(dialog).toContainText('ESP32')
   await expect(dialog).not.toContainText(supersededClaims)
-  if (title === 'BrightLight') {
+  if (title === 'Music Matrix') {
     await expect(dialog).toContainText('Python')
     await expect(dialog).toContainText(/FFT/)
   } else {
@@ -192,7 +191,7 @@ test('deep project URLs survive reload and the dart robot is an independent proj
     await closeBoardStory(page)
   }
   await page.goto('./#/projects/pilight')
-  await expectProjectFacts(page, 'BrightLight')
+  await expectProjectFacts(page, 'Music Matrix')
   await page.goto('./#/projects/dart-robot')
   await expect(page.getByRole('heading', { level: 1, name: 'Dart-launching robot', exact: true })).toBeVisible()
   await expect(page.getByRole('main')).not.toContainText(/earlier|backstory|next chapter/i)
@@ -380,7 +379,7 @@ test('USS Sunflower stays off the homepage while header and board project menus 
 test('project measurements use the supplied values', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2026-10-29T19:00:00Z'))
   const expectedMetrics: Record<string, [RegExp, RegExp][]> = {
-    brightlight: [[/Response latency/i, /<\s*50\s*ms/], [/Frequency resolution/i, /<\s*2\.5\s*Hz/i]],
+    brightlight: [[/Response latency/i, /<\s*50\s*ms/], [/Frequency resolution/i, /<\s*2\.5\s*Hz/i], [/LED matrix/i, /64 × 64/], [/FFT size/i, /1,024 samples/]],
     'line-follower': [[/Tracking error/i, /4\s*%/], [/loop (?:period|time|rate)/i, /17\s*ms/]],
     sunflower: [[/Dive depth/i, /33\s*(?:ft|feet)/i], [/Underwater runtime/i, /30\s*min/i]],
     'reservation-bot': [[/Booking turnaround/i, /<\s*0?\.3\s*s/]],
@@ -537,7 +536,7 @@ test('project, experience, and pickleball spaces render their accessible photos'
   await expect(pickleball).not.toContainText(/concept illustration|photography to follow/i)
   for (const kind of ['pilight', 'line-follower', 'dart-robot']) {
     await page.goto(`./#/projects/${kind}`)
-    await expectLoadedMedia(page, Array(kind === 'line-follower' ? 2 : kind === 'dart-robot' ? 5 : 3).fill(kind))
+    await expectLoadedMedia(page, Array(kind === 'line-follower' ? 2 : kind === 'dart-robot' ? 5 : 4).fill(kind))
     if (kind === 'pilight') {
       await expect(page.locator('.project-page-photo-wide [data-photo]')).toHaveAttribute('data-photo', 'brightlight-led-matrix')
       await expect(page.locator('.project-page-photo-grid [data-photo^="brightlight-esp32"]')).toHaveCount(2)
@@ -663,7 +662,7 @@ test('home, project pages, nested menus, and the transcript pass automated WCAG 
     expect.soft(result.violations.map(({ id, nodes }) => ({ id, nodes: nodes.map(node => ({ target: node.target, message: node.any[0]?.message })) })), `accessibility at ${route || 'home'}`).toEqual([])
   }
   await page.goto('./')
-  for (const [part, child] of [['projects', 'BrightLight'], ['experience', 'Student Teacher'], ['pickleball', 'Picklebot reservation bot'], ['transcript', '']]) {
+  for (const [part, child] of [['projects', 'Music Matrix'], ['experience', 'Student Teacher'], ['pickleball', 'Picklebot reservation bot'], ['transcript', '']]) {
     await page.locator(`[data-board-part="${part}"]`).click()
     if (child) await page.getByRole('dialog').getByRole('button').filter({ hasText: child }).first().click()
     const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()
@@ -799,6 +798,27 @@ test('Picklebot source opens as exact text in the same page and nested dialogs r
   expect(await page.evaluate(() => document.body.style.overflow)).toBe('')
 })
 
+test('Music Matrix combines the lighting project and preserves existing routes', async ({ page }) => {
+  await page.goto('./#/projects')
+  await expect(page.getByRole('heading', { name: 'Music Matrix', exact: true })).toHaveCount(1)
+  await expect(page.getByRole('heading', { name: 'BrightLight', exact: true })).toHaveCount(0)
+  for (const route of ['music-matrix', 'brightlight', 'pilight']) {
+    await page.goto(`./#/projects/${route}`)
+    await expect(page.getByRole('heading', { level: 1, name: 'Music Matrix', exact: true })).toBeVisible()
+    await expect(page.locator('[data-photo="brightlight-led-matrix"]')).toHaveCount(1)
+    await expect(page.locator('[data-photo^="brightlight-esp32"]')).toHaveCount(2)
+    await expect(page.locator('[data-photo="music-matrix-spectrum"]')).toHaveCount(1)
+    await expect(page.getByRole('main').getByRole('button', { name: 'Source code', exact: true })).toBeVisible()
+    await page.reload()
+    await expect(page.getByRole('heading', { level: 1, name: 'Music Matrix', exact: true })).toBeVisible()
+  }
+  await page.getByRole('button', { name: 'Project menu', exact: true }).click()
+  const menu = page.locator('#portfolio-menu')
+  await menu.getByRole('button', { name: 'Back to projects', exact: true }).click()
+  await expect(menu.getByRole('button', { name: 'Open Music Matrix', exact: true })).toHaveCount(1)
+  await expect(menu.getByRole('button', { name: 'Open BrightLight', exact: true })).toHaveCount(0)
+})
+
 test('Music Matrix shows its latest layout and copies both complete source files', async ({ page, context }) => {
   const errors: string[] = []
   page.on('pageerror', error => errors.push(error.message))
@@ -808,7 +828,7 @@ test('Music Matrix shows its latest layout and copies both complete source files
   const preview = page.locator('[data-photo="music-matrix-spectrum"] img')
   await expect(preview).toHaveAccessibleName(/illustrative.*mirrored rainbow.*stacked sharps/i)
   await expect.poll(() => preview.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth === 640 && image.naturalHeight === 640)).toBe(true)
-  await expect(page.locator('.project-page-photo-wide figcaption')).toContainText(/illustrative preview with sample levels/i)
+  await expect(page.locator('figure').filter({ has: preview }).locator('figcaption')).toContainText(/illustrative preview with sample levels/i)
   const openSource = page.getByRole('main').getByRole('button', { name: 'Source code', exact: true })
   await openSource.click()
   const viewer = page.locator('.source-code-dialog')
@@ -830,7 +850,7 @@ test('Music Matrix shows its latest layout and copies both complete source files
   await page.getByRole('button', { name: /Project menu/i }).click()
   const menu = page.locator('#portfolio-menu')
   await expect(menu.getByRole('heading', { name: 'Music Matrix', exact: true })).toBeVisible()
-  await expect(menu.locator('[data-photo="music-matrix-spectrum"]')).toBeVisible()
+  await expect(menu.locator('[data-photo="brightlight-led-matrix"]')).toBeVisible()
   const nestedSource = menu.getByRole('button', { name: 'Source code', exact: true })
   await nestedSource.click()
   await expect(viewer).toHaveAccessibleName('MusicMatrix.ino')

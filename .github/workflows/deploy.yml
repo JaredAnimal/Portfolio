@@ -45,10 +45,10 @@ jobs:
           fi
       - name: Build portfolio
         run: npm run build
-      - name: Verify project media and responsive layouts
+      - name: Verify project navigation, media, and responsive layouts
         env:
           CHROMIUM_PATH: /usr/bin/google-chrome
-        run: npm test -- --grep "project, experience, and pickleball spaces render|home, project pages, and transcript story fit"
+        run: npm test -- --grep "project, experience, and pickleball spaces render|home, project pages, and transcript story fit|Music Matrix|all six board hotspots|projects directory|deep project URLs|project measurements"
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:

@@ -43,8 +43,8 @@ To check the production build locally, run `npm run preview -- --port 4174 --str
 - `src/experience.ts`: the three employment entries, shared by the homepage and their submenus.
 - `src/pickleballProjects.ts`: the reservation bot and reservation-sharing website. Both software projects appear in the project directory, Projects menu, and Pickleball menu, with dedicated shareable pages. Descriptions were recovered from the user's public [UCLAPickleball repository](https://github.com/JaredAnimal/UCLAPickleball).
 - `src/components/BrandMark.tsx` and `public/favicon.svg`: matching circuit-inspired chip-and-connections emblem.
-- `src/components/ProjectsPage.tsx`: the all-projects index at `#/projects`, covering all eight projects.
-- `src/components/ProjectPage.tsx`: dedicated engineering and pickleball project pages. BrightLight uses `#/projects/brightlight` and retains `#/projects/pilight` as an alias; other routes use each project’s stable ID. Direct links and refreshes work on GitHub Pages without server routing. Removed or unknown project links return to the project directory.
+- `src/components/ProjectsPage.tsx`: the all-projects index at `#/projects`, covering all seven projects.
+- `src/components/ProjectPage.tsx`: dedicated engineering and pickleball project pages. Music Matrix uses `#/projects/music-matrix` and retains `#/projects/brightlight` and `#/projects/pilight` as aliases; other routes use each project’s stable ID. Direct links and refreshes work on GitHub Pages without server routing. Removed or unknown project links return to the project directory.
 - `src/components/SourceCodeViewer.tsx` and `src/sourceCode.ts`: an accessible, syntax-highlighted in-page viewer for Picklebot JavaScript and both Music Matrix C++ files. Multiple files use a file selector; copy operates on the selected file. Source is displayed as escaped text and never executed.
 - `src/styles.css`: palette, layout, and responsive styles.
 - `src/photos.ts`, `src/components/Photo.tsx`, and `src/assets/photos/`: the user-supplied project and experience images, with descriptive alt text, captions, natural dimensions, and lazy loading for gallery images.
@@ -97,7 +97,7 @@ The supplied transparent LED-display PNG is the lead image in BrightLight’s me
 
 ## Music Matrix — November 6, 2026
 
-Music Matrix is a separate engineering entry at `#/projects/music-matrix`, available in the Projects directory and menu. Its current Arduino sketch captures a MAX9814 microphone on GPIO34, uses a requested 32 kHz sample rate and a 1,024-point FFT, and draws eight mirrored rainbow bands on a 64 × 64 HUB75 panel. These are code settings, not measured latency or acoustic performance. The existing BrightLight project and its supplied metrics remain as documented.
+Music Matrix and BrightLight describe the same reactive lighting project. They now share one entry at `#/projects/music-matrix`, with the former BrightLight and pilight URLs preserved as aliases. Its current Arduino sketch captures a MAX9814 microphone on GPIO34, uses a requested 32 kHz sample rate and a 1,024-point FFT, and draws eight mirrored rainbow bands on a 64 × 64 HUB75 panel. These are code settings, not measured latency or acoustic performance. The previously supplied BrightLight metrics, physical build photographs, spectrum preview, and source viewer are retained together on the merged page.
 
 The latest `MusicMatrix/preview.png` is copied unchanged to `src/assets/photos/music-matrix/spectrum-preview.png`. Captions identify it as an illustrative layout with sample levels. The complete `MusicMatrix.ino` and `SpectrumUi.h` are copied unchanged to `src/assets/source/music-matrix/` and shown in the same source dialog as Picklebot, with file selection and copying. The latest layout retains white caps at rest, mirrored bars, evenly spaced note references, stacked sharps, and the cubic quiet-suppression response. Note labels reference band centers; they are not note detection. The current UI still needs verification on the physical panel after upload, as recorded in the sketch's local README.
 
@@ -106,3 +106,7 @@ The latest `MusicMatrix/preview.png` is copied unchanged to `src/assets/photos/m
 The PID car page features the video supplied in the `PIDCAr2` release, with the previous run retained below the image gallery. Both videos use native playback controls and link to their original MOV files.
 
 `npm run dev` and `npm run build` prepare the new release video when its generated files are missing. This requires FFmpeg and ffprobe on PATH and network access to GitHub. The preparation script verifies the release asset SHA-256, converts to H.264/AAC MP4 with fast-start metadata, and extracts a poster. Generated files are ignored by Git and cached by the Pages workflow. The workflow verifies media playback and responsive layouts before deployment.
+
+## One reactive lighting project — December 2, 2026
+
+Music Matrix is the single project name in the directory, menus, and full page. The merged description brings together the Python FFT work and embedded Arduino/C++ implementation. The physical LED display remains the lead image, followed by both ESP32 bench photographs and the labeled illustrative spectrum preview. Both source files and all four previously displayed metrics remain available. Earlier sections retain historical BrightLight naming where they describe prior updates.

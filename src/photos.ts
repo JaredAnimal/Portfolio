@@ -57,13 +57,14 @@ export const lineFollowerPhotos: PortfolioPhoto[] = [
 ]
 
 export const brightLightMainPhoto: PortfolioPhoto = {
-  id: 'brightlight-led-matrix', subject: 'pilight', src: brightLightMain, width: 700, height: 356, caption: 'BrightLight LED frequency display', alt: 'BrightLight LED matrix in a dark enclosure showing illuminated red audio-frequency bars.',
+  id: 'brightlight-led-matrix', subject: 'pilight', src: brightLightMain, width: 700, height: 356, caption: 'Music Matrix LED frequency display', alt: 'Music Matrix LED matrix in a dark enclosure showing illuminated red audio-frequency bars.',
 }
 
-// Portrait build photographs appear only in the full project page gallery.
+// Build photographs and the illustrative spectrum preview share the full project gallery.
 export const brightLightPhotos: PortfolioPhoto[] = [
-  { id: 'brightlight-esp32-display', subject: 'pilight', src: brightLightDisplay, width: 690, height: 1130, caption: 'ESP32 and LED display', alt: 'BrightLight ESP32 wired on a breadboard beside an illuminated LED matrix, with the controller labeled.' },
-  { id: 'brightlight-esp32-bench', subject: 'pilight', src: brightLightBench, width: 514, height: 766, caption: 'ESP32 bench testing', alt: 'BrightLight ESP32 breadboard setup connected to test equipment, with waveform traces visible on an oscilloscope.' },
+  { id: 'brightlight-esp32-display', subject: 'pilight', src: brightLightDisplay, width: 690, height: 1130, caption: 'ESP32 and LED display', alt: 'Music Matrix ESP32 wired on a breadboard beside an illuminated LED matrix, with the controller labeled.' },
+  { id: 'brightlight-esp32-bench', subject: 'pilight', src: brightLightBench, width: 514, height: 766, caption: 'ESP32 bench testing', alt: 'Music Matrix ESP32 breadboard setup connected to test equipment, with waveform traces visible on an oscilloscope.' },
+  { id: 'music-matrix-spectrum', subject: 'pilight', src: musicMatrixPreview, width: 640, height: 640, caption: 'Latest spectrum layout · illustrative preview with sample levels', alt: 'Illustrative Music Matrix preview showing eight mirrored rainbow frequency bars, white peak caps, and evenly spaced note labels with stacked sharps on a black LED grid.' },
 ]
 
 export const dartRobotPhotos: PortfolioPhoto[] = [
@@ -75,7 +76,6 @@ export const dartRobotPhotos: PortfolioPhoto[] = [
 ]
 
 export const projectPhotos: Partial<Record<ProjectKind | 'dart-robot', PortfolioPhoto[]>> = {
-  'music-matrix': [{ id: 'music-matrix-spectrum', subject: 'music-matrix', src: musicMatrixPreview, width: 640, height: 640, caption: 'Latest spectrum layout · illustrative preview with sample levels', alt: 'Illustrative Music Matrix preview showing eight mirrored rainbow frequency bars, white peak caps, and evenly spaced note labels with stacked sharps on a black LED grid.' }],
   'wind-turbine': [{ id: 'wind-turbine-main', subject: 'wind-turbine', src: windTurbine, width: 1024, height: 768, caption: 'Wind turbine test setup', alt: 'A wind turbine with blue-and-white blades beside an electronics box and a wind-speed sensor on a test stand indoors.' }],
   pilight: [brightLightMainPhoto],
   'line-follower': lineFollowerPhotos,
