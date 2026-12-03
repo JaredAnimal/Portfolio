@@ -128,3 +128,8 @@
 .project-page-supplied-lead:has([data-photo="music-matrix-spectrum"]){max-width:560px}
 [data-photo="music-matrix-spectrum"]{background:#000}
 [data-photo="music-matrix-spectrum"]>img{image-rendering:pixelated}
+
+.project-page-earlier-run { max-width: 360px; margin: 40px auto 0; }
+.project-page-earlier-run .project-page-section-head { margin-bottom: 20px; }
+.project-page-earlier-run figcaption { flex-wrap: wrap; gap: 4px 12px; font-size: 11px; letter-spacing: normal; }
+.project-page-earlier-run figcaption a { text-decoration: underline; text-underline-offset: 3px; }

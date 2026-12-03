@@ -5,7 +5,7 @@ import type { PickleballProjectId } from '../pickleballProjects'
 import PlaceholderArt from './PlaceholderArt'
 import Photo from './Photo'
 import { brightLightPhotos, projectPhotos } from '../photos'
-import { pidCarVideo, windTurbineVideos } from '../videos'
+import { latestPidCarVideo, pidCarVideo, windTurbineVideos } from '../videos'
 import type { ProjectVideoAsset } from '../videos'
 import { ProjectLinks, ProjectMetrics } from './ProjectDetails'
 import { dartRobotLinks } from '../projectDetails'
@@ -72,7 +72,7 @@ export default function ProjectPage({ projectId, onOpenMenu }: Props) {
       <section className={projectId === 'line-follower' ? 'project-page-overview project-page-overview--pid' : 'project-page-overview'} aria-labelledby="project-overview-title">
         <div><h2 id="project-overview-title">Overview</h2></div>
         <div className="project-page-overview-copy"><p>{overview}</p></div>
-        {projectId === 'line-follower' && <ProjectVideo video={pidCarVideo} />}
+        {projectId === 'line-follower' && <ProjectVideo video={latestPidCarVideo} />}
       </section>
 
       {project && <section className="project-page-contributions" aria-labelledby="project-focus-title"><div className="project-page-section-head"><h2 id="project-focus-title">Design and implementation</h2></div><div className="project-page-contribution-grid">{project.contributions.map((contribution, index) => <section key={contribution.title}><span className="project-page-contribution-number">0{index + 1}</span><h3>{contribution.title}</h3><p>{contribution.text}</p></section>)}</div></section>}
@@ -82,6 +82,8 @@ export default function ProjectPage({ projectId, onOpenMenu }: Props) {
         : !pickleball && projectId !== 'wind-turbine' && <div className="project-page-photo-grid"><PhotoSpace projectId={projectId as ProjectKind | 'dart-robot'} title={title} number="02" caption="DETAIL" /><PhotoSpace projectId={projectId as ProjectKind | 'dart-robot'} title={title} number="03" caption="BUILD" /></div>}
 
       {projectId === 'wind-turbine' && <div className="project-page-photo-grid project-page-photo-grid--supplied" role="group" aria-label="Wind turbine video gallery">{windTurbineVideos.map(video => <ProjectVideo key={video.src} video={video} />)}</div>}
+
+      {projectId === 'line-follower' && <section className="project-page-earlier-run" aria-labelledby="pid-earlier-run-title"><div className="project-page-section-head"><h2 id="pid-earlier-run-title">Earlier run</h2></div><ProjectVideo video={pidCarVideo} /></section>}
 
       {related && <section className="project-page-next" aria-label="Related project"><a className="project-page-related" href={projectHref(related.id)}><div><span className="project-page-kicker">Related project</span><h2>{related.title}</h2><p>{related.summary}</p></div><span className="project-page-related-arrow"><Arrow /></span></a></section>}
       <div className="project-page-bottom"><a href="#/projects"><Arrow back />All projects</a><a href="mailto:jaredashman0209@gmail.com">Contact Jared <Arrow /></a></div>

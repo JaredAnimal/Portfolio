@@ -100,3 +100,9 @@ The supplied transparent LED-display PNG is the lead image in BrightLight’s me
 Music Matrix is a separate engineering entry at `#/projects/music-matrix`, available in the Projects directory and menu. Its current Arduino sketch captures a MAX9814 microphone on GPIO34, uses a requested 32 kHz sample rate and a 1,024-point FFT, and draws eight mirrored rainbow bands on a 64 × 64 HUB75 panel. These are code settings, not measured latency or acoustic performance. The existing BrightLight project and its supplied metrics remain as documented.
 
 The latest `MusicMatrix/preview.png` is copied unchanged to `src/assets/photos/music-matrix/spectrum-preview.png`. Captions identify it as an illustrative layout with sample levels. The complete `MusicMatrix.ino` and `SpectrumUi.h` are copied unchanged to `src/assets/source/music-matrix/` and shown in the same source dialog as Picklebot, with file selection and copying. The latest layout retains white caps at rest, mirrored bars, evenly spaced note references, stacked sharps, and the cubic quiet-suppression response. Note labels reference band centers; they are not note detection. The current UI still needs verification on the physical panel after upload, as recorded in the sketch's local README.
+
+## PID car second track run — December 2, 2026
+
+The PID car page features the video supplied in the `PIDCAr2` release, with the previous run retained below the image gallery. Both videos use native playback controls and link to their original MOV files.
+
+`npm run dev` and `npm run build` prepare the new release video when its generated files are missing. This requires FFmpeg and ffprobe on PATH and network access to GitHub. The preparation script verifies the release asset SHA-256, converts to H.264/AAC MP4 with fast-start metadata, and extracts a poster. Generated files are ignored by Git and cached by the Pages workflow. The workflow verifies media playback and responsive layouts before deployment.

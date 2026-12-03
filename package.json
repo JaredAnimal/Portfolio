@@ -8,7 +8,10 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview --host 0.0.0.0",
     "typecheck": "tsc -b",
-    "test": "playwright test"
+    "test": "playwright test",
+    "prepare:media": "node scripts/prepare-pid-video.mjs",
+    "prebuild": "npm run prepare:media",
+    "predev": "npm run prepare:media"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "5.3.0",

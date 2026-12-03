@@ -9,6 +9,9 @@ import voltagePoster from './assets/videos/wind-turbine/voltage-measurement.jpg'
 import trackRun from './assets/videos/line-follower/track-run.mp4'
 import trackRunPoster from './assets/videos/line-follower/track-run.jpg'
 
+import trackRun2 from './assets/videos/line-follower/track-run-2.mp4'
+import trackRun2Poster from './assets/videos/line-follower/track-run-2.jpg'
+
 export interface ProjectVideoAsset {
   src: string
   poster: string
@@ -21,6 +24,13 @@ export const pidCarVideo: ProjectVideoAsset = {
   poster: trackRunPoster,
   caption: 'PID car following the marked course',
   originalUrl: 'https://github.com/JaredAnimal/Portfolio/releases/download/PIDCar/IMG_4535.1.MOV',
+}
+
+export const latestPidCarVideo: ProjectVideoAsset = {
+  src: trackRun2,
+  poster: trackRun2Poster,
+  caption: 'PID car — latest track run',
+  originalUrl: 'https://github.com/JaredAnimal/Portfolio/releases/download/PIDCAr2/IMG_4725.MOV',
 }
 
 export const windTurbineVideos: ProjectVideoAsset[] = [

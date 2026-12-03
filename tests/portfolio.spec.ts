@@ -544,7 +544,20 @@ test('project, experience, and pickleball spaces render their accessible photos'
     }
     if (kind === 'line-follower') {
       await expect(page.locator('[data-photo="line-follower-sum-error"] img')).toHaveAttribute('src', /imageofPID/)
-      const video = page.locator('video')
+      await expect(page.locator('video')).toHaveCount(2)
+      const latest = page.locator('.project-page-overview video')
+      await expect(latest).toHaveAccessibleName('PID car — latest track run')
+      await expect(latest).toHaveJSProperty('controls', true)
+      await expect(latest).toHaveJSProperty('autoplay', false)
+      await expect.poll(() => latest.evaluate((el: HTMLVideoElement) =>
+        el.readyState >= 2 && el.videoWidth > 0 && el.duration > 0 && el.error === null
+      )).toBe(true)
+      await latest.evaluate(async (el: HTMLVideoElement) => { el.muted = true; await el.play() })
+      await expect.poll(() => latest.evaluate((el: HTMLVideoElement) => el.currentTime)).toBeGreaterThan(0)
+      await latest.evaluate((el: HTMLVideoElement) => el.pause())
+      await expect(page.locator('.project-page-overview').getByRole('link', { name: 'Download original (MOV)' }))
+        .toHaveAttribute('href', 'https://github.com/JaredAnimal/Portfolio/releases/download/PIDCAr2/IMG_4725.MOV')
+      const video = page.locator('.project-page-earlier-run video')
       await expect(video).toHaveAccessibleName('PID car following the marked course')
       await expect(video).toHaveJSProperty('controls', true)
       await expect(video).toHaveJSProperty('autoplay', false)
