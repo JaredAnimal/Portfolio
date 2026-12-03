@@ -827,6 +827,7 @@ test('Music Matrix shows its latest layout and copies both complete source files
   await expect(page.getByRole('heading', { level: 1, name: 'Music Matrix', exact: true })).toBeVisible()
   const preview = page.locator('[data-photo="music-matrix-spectrum"] img')
   await expect(preview).toHaveAccessibleName(/illustrative.*mirrored rainbow.*stacked sharps/i)
+  await preview.scrollIntoViewIfNeeded()
   await expect.poll(() => preview.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth === 640 && image.naturalHeight === 640)).toBe(true)
   await expect(page.locator('figure').filter({ has: preview }).locator('figcaption')).toContainText(/illustrative preview with sample levels/i)
   const openSource = page.getByRole('main').getByRole('button', { name: 'Source code', exact: true })
