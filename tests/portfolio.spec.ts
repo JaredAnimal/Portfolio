@@ -92,6 +92,7 @@ async function expectProjectFacts(page: Page, title: string) {
   }
   await expect(main).toContainText('ESP32')
   await expect(main).not.toContainText(supersededClaims)
+  await expect(main).not.toContainText(/in progress|in development/i)
   if (title === 'Music Matrix') {
     await expect(main).toContainText('Python')
     await expect(main).toContainText(/FFT/)
@@ -99,7 +100,6 @@ async function expectProjectFacts(page: Page, title: string) {
     await expect(main).toContainText(/(?:eight|8) brightness sensors/i)
     await expect(main).toContainText('Arduino IDE')
     await expect(main).toContainText(/PID/)
-    await expect(main).toContainText(/in progress/i)
   }
 }
 
@@ -118,13 +118,13 @@ async function expectProjectSubmenu(page: Page, title: string) {
   }
   await expect(dialog).toContainText('ESP32')
   await expect(dialog).not.toContainText(supersededClaims)
+  await expect(dialog).not.toContainText(/in progress|in development/i)
   if (title === 'Music Matrix') {
     await expect(dialog).toContainText('Python')
     await expect(dialog).toContainText(/FFT/)
   } else {
     await expect(dialog).toContainText(/(?:eight|8) brightness sensors/i)
     await expect(dialog).toContainText('Arduino IDE')
-    await expect(dialog).toContainText(/in progress/i)
   }
 }
 
