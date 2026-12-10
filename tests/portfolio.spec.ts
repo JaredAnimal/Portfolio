@@ -538,7 +538,8 @@ test('project, experience, and pickleball spaces render their accessible photos'
     await page.goto(`./#/projects/${kind}`)
     await expectLoadedMedia(page, Array(kind === 'line-follower' ? 2 : kind === 'dart-robot' ? 5 : 4).fill(kind))
     if (kind === 'pilight') {
-      await expect(page.locator('.project-page-photo-wide [data-photo]')).toHaveAttribute('data-photo', 'brightlight-led-matrix')
+      await expect(page.locator('.video-slideshow')).toBeVisible()
+      await expect(page.locator('.project-page-photo-grid [data-photo="brightlight-led-matrix"]')).toHaveCount(1)
       await expect(page.locator('.project-page-photo-grid [data-photo^="brightlight-esp32"]')).toHaveCount(2)
     }
     if (kind === 'line-follower') {
@@ -925,3 +926,4 @@ test('removed project links return to the directory and pickleball menus fit eve
     await page.keyboard.press('Escape')
   }
 })
+
