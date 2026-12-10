@@ -44,8 +44,12 @@ test('Music Matrix slideshow fits mobile and desktop without cropping and suppor
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
   }
   const stage = slideshow.locator('.video-slideshow__stage')
-  await stage.dispatchEvent('touchstart', { touches: [{ clientX: 250, clientY: 100 }] })
-  await stage.dispatchEvent('touchend', { changedTouches: [{ clientX: 100, clientY: 105 }] })
+  await stage.evaluate(element => {
+    const start = new Touch({ identifier: 0, target: element, clientX: 250, clientY: 100 })
+    const end = new Touch({ identifier: 0, target: element, clientX: 100, clientY: 105 })
+    element.dispatchEvent(new TouchEvent('touchstart', { bubbles: true, touches: [start] }))
+    element.dispatchEvent(new TouchEvent('touchend', { bubbles: true, changedTouches: [end] }))
+  })
   await expect(slideshow.getByRole('button', { name: 'Show Video 5', exact: true })).toHaveAttribute('aria-pressed', 'true')
   const accessibility = await new AxeBuilder({ page }).include('.video-slideshow').withTags(['wcag2a', 'wcag2aa']).analyze()
   expect(accessibility.violations).toEqual([])

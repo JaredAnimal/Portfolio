@@ -50,6 +50,7 @@ jobs:
       - name: Capture slideshow layouts
         run: |
           npm run dev -- --port 5173 > /tmp/fft-preview.log 2>&1 &
+          curl --silent --retry 20 --retry-connrefused --retry-delay 1 http://127.0.0.1:5173/ > /dev/null
           node --input-type=module <<'JS'
           import { chromium } from '@playwright/test';
           const browser = await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
@@ -58,14 +59,8 @@ jobs:
           for (const width of [390,1440]) {
             await page.setViewportSize({width,height:1100});
             await page.goto('http://127.0.0.1:5173/#/projects/music-matrix');
-            await page.locator('.video-slideshow').screenshot({path:`fft-${width}.png`});
+            const screenshot = await page.locator('.video-slideshow').screenshot({type:'jpeg',quality:65});
+            console.log('FFT_SCREENSHOT_'+width+' '+screenshot.toString('base64'));
           }
           await browser.close();
           JS
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: fft-slideshow-checks
-          path: |
-            fft-*.png
-            test-results
