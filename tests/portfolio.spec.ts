@@ -536,10 +536,11 @@ test('project, experience, and pickleball spaces render their accessible photos'
   await expect(pickleball).not.toContainText(/concept illustration|photography to follow/i)
   for (const kind of ['pilight', 'line-follower', 'dart-robot']) {
     await page.goto(`./#/projects/${kind}`)
-    await expectLoadedMedia(page, Array(kind === 'line-follower' ? 2 : kind === 'dart-robot' ? 5 : 4).fill(kind))
+    await expectLoadedMedia(page, Array(kind === 'line-follower' ? 2 : kind === 'dart-robot' ? 5 : 3).fill(kind))
     if (kind === 'pilight') {
       await expect(page.locator('.video-slideshow')).toBeVisible()
-      await expect(page.locator('.project-page-photo-grid [data-photo="brightlight-led-matrix"]')).toHaveCount(1)
+      await expect(page.locator('[data-photo="brightlight-led-matrix"]')).toHaveCount(0)
+      await expect(page.locator('.project-page-photo-grid [data-photo="music-matrix-spectrum"]')).toHaveCount(1)
       await expect(page.locator('.project-page-photo-grid [data-photo^="brightlight-esp32"]')).toHaveCount(2)
     }
     if (kind === 'line-follower') {
@@ -806,7 +807,7 @@ test('Music Matrix combines the lighting project and preserves existing routes',
   for (const route of ['music-matrix', 'brightlight', 'pilight']) {
     await page.goto(`./#/projects/${route}`)
     await expect(page.getByRole('heading', { level: 1, name: 'Music Matrix', exact: true })).toBeVisible()
-    await expect(page.locator('[data-photo="brightlight-led-matrix"]')).toHaveCount(1)
+    await expect(page.locator('[data-photo="brightlight-led-matrix"]')).toHaveCount(0)
     await expect(page.locator('[data-photo^="brightlight-esp32"]')).toHaveCount(2)
     await expect(page.locator('[data-photo="music-matrix-spectrum"]')).toHaveCount(1)
     await expect(page.getByRole('main').getByRole('button', { name: 'Source code', exact: true })).toBeVisible()
@@ -852,7 +853,7 @@ test('Music Matrix shows its latest layout and copies both complete source files
   await page.getByRole('button', { name: /Project menu/i }).click()
   const menu = page.locator('#portfolio-menu')
   await expect(menu.getByRole('heading', { name: 'Music Matrix', exact: true })).toBeVisible()
-  await expect(menu.locator('[data-photo="music-matrix-video-preview"]')).toBeVisible()
+  await expect(menu.locator('[data-photo="music-matrix-spectrum"]')).toBeVisible()
   const nestedSource = menu.getByRole('button', { name: 'Source code', exact: true })
   await nestedSource.click()
   await expect(viewer).toHaveAccessibleName('MusicMatrix.ino')
