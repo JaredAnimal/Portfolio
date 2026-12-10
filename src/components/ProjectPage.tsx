@@ -4,6 +4,7 @@ import { pickleballProjects } from '../pickleballProjects'
 import type { PickleballProjectId } from '../pickleballProjects'
 import PlaceholderArt from './PlaceholderArt'
 import Photo from './Photo'
+import VideoSlideshow from './VideoSlideshow'
 import { brightLightPhotos, projectPhotos } from '../photos'
 import { latestPidCarVideo, pidCarVideo, windTurbineVideos } from '../videos'
 import type { ProjectVideoAsset } from '../videos'
@@ -46,7 +47,7 @@ export default function ProjectPage({ projectId, onOpenMenu }: Props) {
   const title = projectTitle(projectId)
   const photos = projectPhotos[projectId as keyof typeof projectPhotos]
   const leadPhoto = photos?.[0]
-  const galleryPhotos = projectId === 'pilight' ? brightLightPhotos : photos?.slice(1)
+  const galleryPhotos = projectId === 'pilight' ? [...(photos ?? []), ...brightLightPhotos] : photos?.slice(1)
   const status = project?.status ?? pickleball?.status ?? (pickleball ? 'Club project' : 'Robotics project')
   const tags = project?.tags ?? pickleball?.tags ?? ['Robotics', 'Mechanical design']
   const overview = project?.overview ?? pickleball?.overview ?? 'I built a dart-launching robot. See the district innovation showcase for the project presentation.'
@@ -66,7 +67,7 @@ export default function ProjectPage({ projectId, onOpenMenu }: Props) {
       </header>
       <ProjectLinks links={links} /><ProjectMetrics metrics={metrics} />
 
-      {leadPhoto ? <figure className={`project-page-photo project-page-photo-wide project-page-photo-real ${projectId === 'sunflower' ? 'sunflower-lead-figure' : projectId === 'wind-turbine' ? 'project-page-supplied-lead wind-turbine-lead-figure' : 'project-page-supplied-lead'}`}><Photo photo={leadPhoto} className={projectId === 'sunflower' ? 'project-page-photo-lead sunflower-crop' : 'project-page-photo-natural'} loading="eager" /><figcaption><span>{leadPhoto.caption}</span></figcaption></figure>
+      {projectId === 'pilight' ? <VideoSlideshow /> : leadPhoto ? <figure className={`project-page-photo project-page-photo-wide project-page-photo-real ${projectId === 'sunflower' ? 'sunflower-lead-figure' : projectId === 'wind-turbine' ? 'project-page-supplied-lead wind-turbine-lead-figure' : 'project-page-supplied-lead'}`}><Photo photo={leadPhoto} className={projectId === 'sunflower' ? 'project-page-photo-lead sunflower-crop' : 'project-page-photo-natural'} loading="eager" /><figcaption><span>{leadPhoto.caption}</span></figcaption></figure>
         : !pickleball && <PhotoSpace projectId={projectId as ProjectKind | 'dart-robot'} title={title} number="01" caption="PROJECT OVERVIEW" wide />}
 
       <section className={projectId === 'line-follower' ? 'project-page-overview project-page-overview--pid' : 'project-page-overview'} aria-labelledby="project-overview-title">
@@ -90,3 +91,4 @@ export default function ProjectPage({ projectId, onOpenMenu }: Props) {
     </article>
   </main>
 }
+

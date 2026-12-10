@@ -1,0 +1,71 @@
+name: Check FFT slideshow
+
+on:
+  push:
+    branches: [codex/fft-slideshow]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fft-slideshow-validation
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Cache prepared PID car video
+        uses: actions/cache@v4
+        with:
+          path: |
+            src/assets/videos/line-follower/track-run-2.mp4
+            src/assets/videos/line-follower/track-run-2.jpg
+          key: pidcar2-h264-v1-10a2a808250c3f86
+      - name: Install video tools
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+      - name: Build portfolio
+        run: npm run build
+      - name: Verify project navigation, media, and responsive layouts
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+        run: npm test -- --grep "project, experience, and pickleball spaces render|home, project pages, and transcript story fit|Music Matrix|all six board hotspots|projects directory|deep project URLs|project measurements"
+      - name: Capture slideshow layouts
+        run: |
+          npm run dev -- --port 5173 > /tmp/fft-preview.log 2>&1 &
+          node --input-type=module <<'JS'
+          import { chromium } from '@playwright/test';
+          const browser = await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+          const page = await browser.newPage();
+          await page.route('**/releases/download/FFT/**', route => route.abort());
+          for (const width of [390,1440]) {
+            await page.setViewportSize({width,height:1100});
+            await page.goto('http://127.0.0.1:5173/#/projects/music-matrix');
+            await page.locator('.video-slideshow').screenshot({path:`fft-${width}.png`});
+          }
+          await browser.close();
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fft-slideshow-checks
+          path: |
+            fft-*.png
+            test-results

@@ -36,7 +36,7 @@ export const projects: Project[] = [
       { caption: 'LED matrix', value: '64 × 64' },
       { caption: 'FFT size', value: '1,024 samples' },
     ],
-    links: [{ label: 'Source code', source: 'music-matrix' }, { label: 'Demo video' }],
+    links: [{ label: 'Source code', source: 'music-matrix' }, { label: 'Demo videos', href: 'https://github.com/JaredAnimal/Portfolio/releases/tag/FFT' }],
     overview: 'Music Matrix is an ESP32-based reactive LED lighting system that turns live audio into an animated frequency display. The project combines Python FFT work with Arduino/C++ firmware that handles audio capture, analysis, and rendering directly on the ESP32. Its 64 × 64 HUB75 panel displays eight mirrored rainbow frequency bands, peak markers, and musical pitch references.',
     contributions: [
       { title: 'From sound to spectrum', text: 'Use FFT analysis to extract frequency information from audio. The Arduino sketch samples a MAX9814 analog microphone at a requested 32 kHz, removes the measured DC bias, applies a Hann window, and groups a 1,024-point FFT into eight logarithmically spaced bands.' },
@@ -116,3 +116,4 @@ export const featuredProjects = [
   },
   ...projects.filter(project => project.featured),
 ]
+

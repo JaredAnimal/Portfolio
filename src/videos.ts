@@ -19,6 +19,13 @@ export interface ProjectVideoAsset {
   originalUrl?: string
 }
 
+// Original 3840 × 2160 H.264/AAC clips stay on the release, outside the site bundle.
+export const musicMatrixVideos = [4, 5, 3, 2, 1].map(id => ({
+  id,
+  label: `Video ${id}`,
+  src: `https://github.com/JaredAnimal/Portfolio/releases/download/FFT/Video${id}.MOV`,
+}))
+
 export const pidCarVideo: ProjectVideoAsset = {
   src: trackRun,
   poster: trackRunPoster,
@@ -39,3 +46,4 @@ export const windTurbineVideos: ProjectVideoAsset[] = [
   { src: test, poster: testPoster, caption: 'Wind turbine airflow test' },
   { src: voltage, poster: voltagePoster, caption: 'Wind turbine voltage measurement' },
 ]
+
