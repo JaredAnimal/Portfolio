@@ -5,7 +5,7 @@ import type { PickleballProjectId } from '../pickleballProjects'
 import PlaceholderArt from './PlaceholderArt'
 import Photo from './Photo'
 import VideoSlideshow from './VideoSlideshow'
-import { brightLightPhotos, projectPhotos } from '../photos'
+import { brightLightMainPhoto, brightLightPhotos, projectPhotos } from '../photos'
 import { latestPidCarVideo, pidCarVideo, windTurbineVideos } from '../videos'
 import type { ProjectVideoAsset } from '../videos'
 import { ProjectLinks, ProjectMetrics } from './ProjectDetails'
@@ -47,7 +47,7 @@ export default function ProjectPage({ projectId, onOpenMenu }: Props) {
   const title = projectTitle(projectId)
   const photos = projectPhotos[projectId as keyof typeof projectPhotos]
   const leadPhoto = photos?.[0]
-  const galleryPhotos = projectId === 'pilight' ? [...(photos ?? []), ...brightLightPhotos] : photos?.slice(1)
+  const galleryPhotos = projectId === 'pilight' ? [brightLightMainPhoto, ...brightLightPhotos] : photos?.slice(1)
   const status = project?.status ?? pickleball?.status ?? (pickleball ? 'Club project' : 'Robotics project')
   const tags = project?.tags ?? pickleball?.tags ?? ['Robotics', 'Mechanical design']
   const overview = project?.overview ?? pickleball?.overview ?? 'I built a dart-launching robot. See the district innovation showcase for the project presentation.'

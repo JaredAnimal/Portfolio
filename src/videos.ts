@@ -25,9 +25,10 @@ export interface ProjectVideoAsset {
 }
 
 // Original 3840 × 2160 H.264/AAC clips stay on the release, outside the site bundle.
+// Release file names keep their original numbers; visitors see the clips numbered 1–5 in play order.
 export const musicMatrixVideos = [4, 5, 3, 2, 1].map((id, index) => ({
   id,
-  label: `Video ${id}`,
+  label: `Video ${index + 1}`,
   poster: [fftPoster4, fftPoster5, fftPoster3, fftPoster2, fftPoster1][index],
   src: `https://github.com/JaredAnimal/Portfolio/releases/download/FFT/Video${id}.MOV`,
 }))

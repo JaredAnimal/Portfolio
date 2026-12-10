@@ -852,7 +852,7 @@ test('Music Matrix shows its latest layout and copies both complete source files
   await page.getByRole('button', { name: /Project menu/i }).click()
   const menu = page.locator('#portfolio-menu')
   await expect(menu.getByRole('heading', { name: 'Music Matrix', exact: true })).toBeVisible()
-  await expect(menu.locator('[data-photo="brightlight-led-matrix"]')).toBeVisible()
+  await expect(menu.locator('[data-photo="music-matrix-video-preview"]')).toBeVisible()
   const nestedSource = menu.getByRole('button', { name: 'Source code', exact: true })
   await nestedSource.click()
   await expect(viewer).toHaveAccessibleName('MusicMatrix.ino')

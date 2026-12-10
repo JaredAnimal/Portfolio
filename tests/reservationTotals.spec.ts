@@ -34,5 +34,13 @@ test('the November daylight-saving transition counts its 25-hour Sunday once', (
 test('complete weeks and following weekdays accumulate without elapsed-hour drift', () => {
   expect(estimate('2026-11-05T00:00:00-08:00')).toBe('≈62')
   expect(estimate('2026-11-06T00:00:00-08:00')).toBe('≈64')
-  expect(estimate('2027-10-28T12:00:00-07:00')).toBe('≈674')
+})
+
+test('from December 11 the multi-computer bot adds eight courts every day', () => {
+  expect(estimate('2026-12-10T12:00:00-08:00')).toBe('≈122')
+  expect(estimate('2026-12-11T07:59:59Z')).toBe('≈122')
+  expect(estimate('2026-12-11T08:00:00Z')).toBe('≈130')
+  expect(estimate('2026-12-12T12:00:00-08:00')).toBe('≈138')
+  expect(estimate('2026-12-13T12:00:00-08:00')).toBe('≈146')
+  expect(estimate('2027-01-10T12:00:00-08:00')).toBe('≈370')
 })

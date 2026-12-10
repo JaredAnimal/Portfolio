@@ -77,7 +77,7 @@ export default function VideoSlideshow() {
       <div className="video-slideshow__navigation" role="group" aria-label="Choose a demonstration">
         <button type="button" className="video-slideshow__arrow" aria-label="Previous video" onClick={() => select(index - 1)}><Chevron back /></button>
         <div className="video-slideshow__choices">{musicMatrixVideos.map((item, position) => <button type="button" key={item.id}
-          aria-label={`Show ${item.label}`} aria-pressed={position === index} onClick={() => select(position)}><span>{String(item.id).padStart(2, '0')}</span></button>)}</div>
+          aria-label={`Show ${item.label}`} aria-pressed={position === index} onClick={() => select(position)}><span>{String(position + 1).padStart(2, '0')}</span></button>)}</div>
         <button type="button" className="video-slideshow__arrow" aria-label="Next video" onClick={() => select(index + 1)}><Chevron /></button>
       </div>
       <a className="video-slideshow__original" href={clip.src} target="_blank" rel="noreferrer">Open original <span aria-hidden="true">↗</span></a>

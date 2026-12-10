@@ -13,6 +13,7 @@ import imageofPID from './assets/photos/line-follower/imageofPID.png'
 import brightLightDisplay from './assets/photos/brightlight/esp32-led-display.png'
 import brightLightBench from './assets/photos/brightlight/esp32-bench-test.png'
 import brightLightMain from './assets/photos/brightlight/led-matrix.png'
+import musicMatrixFirstVideoPoster from './assets/videos/music-matrix/video-4.jpg'
 import musicMatrixPreview from './assets/photos/music-matrix/spectrum-preview.png'
 import dartTeam from './assets/photos/dart-robot/team-with-robot.jpg'
 import dartWiring from './assets/photos/dart-robot/robot-wiring.jpg'
@@ -60,6 +61,11 @@ export const brightLightMainPhoto: PortfolioPhoto = {
   id: 'brightlight-led-matrix', subject: 'pilight', src: brightLightMain, width: 700, height: 356, caption: 'Music Matrix LED frequency display', alt: 'Music Matrix LED matrix in a dark enclosure showing illuminated red audio-frequency bars.',
 }
 
+// The project card and menu lead with the first slideshow video's preview frame.
+export const musicMatrixThumbnail: PortfolioPhoto = {
+  id: 'music-matrix-video-preview', subject: 'pilight', src: musicMatrixFirstVideoPoster, width: 960, height: 540, caption: 'Music Matrix demonstration preview', alt: 'Music Matrix LED panel showing rainbow note labels on a table beside a breadboarded ESP32 and a laptop playing a test-tone generator.',
+}
+
 // Build photographs and the illustrative spectrum preview share the full project gallery.
 export const brightLightPhotos: PortfolioPhoto[] = [
   { id: 'brightlight-esp32-display', subject: 'pilight', src: brightLightDisplay, width: 690, height: 1130, caption: 'ESP32 and LED display', alt: 'Music Matrix ESP32 wired on a breadboard beside an illuminated LED matrix, with the controller labeled.' },
@@ -77,7 +83,7 @@ export const dartRobotPhotos: PortfolioPhoto[] = [
 
 export const projectPhotos: Partial<Record<ProjectKind | 'dart-robot', PortfolioPhoto[]>> = {
   'wind-turbine': [{ id: 'wind-turbine-main', subject: 'wind-turbine', src: windTurbine, width: 1024, height: 768, caption: 'Wind turbine test setup', alt: 'A wind turbine with blue-and-white blades beside an electronics box and a wind-speed sensor on a test stand indoors.' }],
-  pilight: [brightLightMainPhoto],
+  pilight: [musicMatrixThumbnail],
   'line-follower': lineFollowerPhotos,
   'dart-robot': dartRobotPhotos,
   sunflower: sunflowerPhotos,
