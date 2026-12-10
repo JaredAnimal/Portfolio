@@ -10,7 +10,7 @@ permissions:
 
 concurrency:
   group: fft-slideshow-validation
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -37,6 +37,9 @@ jobs:
           key: pidcar2-h264-v1-10a2a808250c3f86
       - name: Install video tools
         run: |
+          if [ -s src/assets/videos/line-follower/track-run-2.mp4 ] && [ -s src/assets/videos/line-follower/track-run-2.jpg ]; then
+            exit 0
+          fi
           if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
             sudo apt-get update
             sudo apt-get install -y ffmpeg
