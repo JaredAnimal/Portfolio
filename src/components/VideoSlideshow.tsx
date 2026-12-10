@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { brightLightMainPhoto } from '../photos'
 import { musicMatrixVideos } from '../videos'
 import './VideoSlideshow.css'
 
@@ -63,7 +62,7 @@ export default function VideoSlideshow() {
         if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.5) select(index + (dx < 0 ? 1 : -1))
       }} onTouchCancel={() => { touchStart.current = null }}>
       <video key={clip.id} ref={videoRef} className="video-slideshow__video"
-        src={started ? clip.src : undefined} poster={brightLightMainPhoto.src}
+        src={started ? clip.src : undefined} poster={clip.poster}
         width="3840" height="2160" controls={started && !failed} playsInline preload="none"
         autoPlay={started} aria-label={`${clip.label} — Music Matrix FFT demonstration`}
         onError={() => setFailed(true)} />

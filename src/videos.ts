@@ -8,6 +8,11 @@ import voltage from './assets/videos/wind-turbine/voltage-measurement.mp4'
 import voltagePoster from './assets/videos/wind-turbine/voltage-measurement.jpg'
 import trackRun from './assets/videos/line-follower/track-run.mp4'
 import trackRunPoster from './assets/videos/line-follower/track-run.jpg'
+import fftPoster4 from './assets/videos/music-matrix/video-4.jpg'
+import fftPoster5 from './assets/videos/music-matrix/video-5.jpg'
+import fftPoster3 from './assets/videos/music-matrix/video-3.jpg'
+import fftPoster2 from './assets/videos/music-matrix/video-2.jpg'
+import fftPoster1 from './assets/videos/music-matrix/video-1.jpg'
 
 import trackRun2 from './assets/videos/line-follower/track-run-2.mp4'
 import trackRun2Poster from './assets/videos/line-follower/track-run-2.jpg'
@@ -20,9 +25,10 @@ export interface ProjectVideoAsset {
 }
 
 // Original 3840 × 2160 H.264/AAC clips stay on the release, outside the site bundle.
-export const musicMatrixVideos = [4, 5, 3, 2, 1].map(id => ({
+export const musicMatrixVideos = [4, 5, 3, 2, 1].map((id, index) => ({
   id,
   label: `Video ${id}`,
+  poster: [fftPoster4, fftPoster5, fftPoster3, fftPoster2, fftPoster1][index],
   src: `https://github.com/JaredAnimal/Portfolio/releases/download/FFT/Video${id}.MOV`,
 }))
 
