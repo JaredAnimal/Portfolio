@@ -11,6 +11,7 @@ const boardParts = ['projects', 'experience', 'transcript', 'about', 'pickleball
 const roleTitles = ['Student Teacher', 'Student Trainee (SSEP)', 'IT Specialist']
 const pickleballProjects = ['Picklebot reservation bot', 'Reservation-sharing website']
 const additionalProjects = [
+  { title: 'Pinchable', path: '#/projects/pinchable' },
   { title: 'Hand Tracker', path: '#/projects/hand-tracker' },
   { title: 'Dart-launching robot', path: '#/projects/dart-robot' },
   { title: 'USS Sunflower', path: '#/projects/sunflower' },
@@ -20,7 +21,9 @@ const additionalProjects = [
 ]
 const allProjects = [...projects, ...additionalProjects]
 // Pickleball projects stay on the projects page but appear only in the pickleball menu.
-const menuProjects = allProjects.filter(project => !pickleballProjects.includes(project.title))
+// Computer vision projects sit behind one "Computer vision" entry in the projects menu.
+const computerVisionProjects = ['Pinchable', 'Hand Tracker']
+const menuProjects = [{ title: 'Computer vision', path: '' }, ...allProjects.filter(project => !pickleballProjects.includes(project.title) && !computerVisionProjects.includes(project.title))]
 const featuredProjects = allProjects.filter(project => ['#/projects/dart-robot', '#/projects/wind-turbine'].includes(project.path))
 const supersededClaims = /\b(?:Underwater ROV|Raspberry Pi|Arduino Uno|UNO|Minim|Java)\b/i
 const homeHeading = /Curiosity,\s*wired\s*into\s*practice\./
@@ -736,7 +739,7 @@ test('the projects directory includes pickleball and wind projects with shareabl
     await expect(page.getByRole('heading', { level: 1, name: project.title, exact: true })).toBeVisible()
     await page.reload()
     await expect(page.getByRole('heading', { level: 1, name: project.title, exact: true })).toBeVisible()
-    if (project.path !== '#/projects/hand-tracker') await expect(page.getByRole('main')).not.toContainText(/(?:Demo|Build) video/i)
+    if (!computerVisionProjects.includes(project.title)) await expect(page.getByRole('main')).not.toContainText(/(?:Demo|Build) video/i)
     await page.getByRole('main').locator('a[href="#/projects"]').first().click()
     await expect(page).toHaveURL(/#\/projects$/)
   }
@@ -954,7 +957,53 @@ test('Hand Tracker page shows the earth, how it works, its Python source, and an
   await page.goto('./')
   await page.locator('[data-board-part="projects"]').click()
   const menu = page.locator('#portfolio-menu')
+  await menu.getByRole('button', { name: 'Open Computer vision', exact: true }).click()
   await menu.getByRole('button', { name: 'Open Hand Tracker', exact: true }).click()
   await expect(menu.getByRole('heading', { name: 'Hand Tracker', exact: true })).toBeVisible()
   await expect(menu.getByRole('link', { name: 'Read full project story', exact: true })).toHaveAttribute('href', '#/projects/hand-tracker')
+})
+
+test('computer vision projects live behind one Projects menu entry and in their own directory section', async ({ page }) => {
+  await page.goto('./')
+  const trigger = page.locator('[data-board-part="projects"]')
+  await trigger.click()
+  const menu = page.locator('#portfolio-menu')
+  for (const title of computerVisionProjects) await expect(menu.getByRole('button', { name: `Open ${title}`, exact: true })).toHaveCount(0)
+  const group = menu.getByRole('button', { name: 'Open Computer vision', exact: true })
+  await group.click()
+  await expect(menu.getByRole('heading', { name: 'Computer vision', exact: true })).toBeVisible()
+  await expect(menu.locator('[data-category-menu="computer-vision"] [data-menu-item]')).toHaveCount(computerVisionProjects.length)
+  for (const title of computerVisionProjects) {
+    const choice = menu.getByRole('button', { name: `Open ${title}`, exact: true })
+    await choice.click()
+    await expect(menu.getByRole('heading', { name: title, exact: true })).toBeVisible()
+    await menu.getByRole('button', { name: 'Back to computer vision', exact: true }).click()
+    await expect(choice).toBeFocused()
+  }
+  await menu.getByRole('button', { name: 'Back to projects', exact: true }).click()
+  await expect(group).toBeFocused()
+  await page.keyboard.press('Escape')
+  await expect(trigger).toBeFocused()
+
+  await page.goto('./#/projects/pinchable')
+  const main = page.getByRole('main')
+  await expect(page.getByRole('heading', { level: 1, name: 'Pinchable', exact: true })).toBeVisible()
+  await expect(main.getByRole('heading', { level: 2, name: 'How it works', exact: true })).toBeVisible()
+  await expect(main).toContainText('OBS Virtual Camera')
+  await expect(main.locator('[data-demo-video-slot]')).toBeVisible()
+  await expect(page.locator('[data-photo-slot]')).toHaveCount(0)
+  await main.getByRole('button', { name: 'Source code', exact: true }).click()
+  const viewer = page.getByRole('dialog').filter({ has: page.locator('pre code') })
+  const source = await readFile(new URL('../src/assets/source/pinchable/pinchable.py', import.meta.url), 'utf8')
+  expect(await viewer.locator('pre code').textContent()).toBe(source)
+  await page.keyboard.press('Escape')
+  await main.getByRole('button', { name: 'Project menu', exact: true }).click()
+  await expect(menu.getByRole('button', { name: 'Back to computer vision', exact: true })).toBeVisible()
+  await page.keyboard.press('Escape')
+
+  await page.goto('./#/projects')
+  const section = page.getByRole('region', { name: 'Computer vision', exact: true })
+  expect(await section.getByRole('heading', { level: 3 }).allTextContents()).toEqual(computerVisionProjects)
+  const engineering = page.getByRole('region', { name: 'Engineering', exact: true })
+  for (const title of computerVisionProjects) await expect(engineering).not.toContainText(title)
 })

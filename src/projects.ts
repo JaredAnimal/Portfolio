@@ -1,10 +1,13 @@
 import { dartRobotLinks } from './projectDetails'
 import type { ProjectLink, ProjectMetric } from './projectDetails'
 
-export type ProjectKind = 'hand-tracker' | 'pilight' | 'line-follower' | 'sunflower' | 'wind-turbine'
+export type ProjectKind = 'pinchable' | 'hand-tracker' | 'pilight' | 'line-follower' | 'sunflower' | 'wind-turbine'
+export type ProjectCategory = 'computer-vision'
 
 export interface Project {
   id: ProjectKind
+  /** Grouped projects get their own submenu and directory section instead of the main project list. */
+  category?: ProjectCategory
   number: string
   title: string
   featured: boolean
@@ -21,7 +24,35 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: 'pinchable',
+    category: 'computer-vision',
+    number: '06',
+    title: 'Pinchable',
+    featured: false,
+    eyebrow: 'Computer vision',
+    subtitle: 'Pinch, pull, and stretch an image into your video call.',
+    summary: 'A webcam effect for video calls: pinch with both hands and pull them apart to stretch an image between your fingers, then send the result to Zoom through a virtual camera.',
+    tags: ['Python', 'OpenCV', 'MediaPipe', 'pyvirtualcam', 'Zoom'],
+    status: 'Prototype',
+    metrics: [
+      { caption: 'Hands tracked', value: '2' },
+      { caption: 'Video output', value: '720p · 30 fps' },
+      { caption: 'Aspect snap', value: 'Within 40%' },
+    ],
+    links: [{ label: 'Source code', source: 'pinchable' }],
+    overview: 'Pinchable turns a two-handed pinch into a picture you can hold. Pinch with both hands, bring the pinches together, and pull them apart: a rectangle appears with your fingers at opposite corners, filled with an image you choose or a plain green square. Stretch it, let go to leave it in place, pinch again to grab it, or squeeze it small to make it disappear. The finished video goes to OBS Virtual Camera, so it can be picked as a camera in Zoom.',
+    contributions: [
+      { title: 'Finding the pinches', text: 'MediaPipe’s hand landmarker tracks up to two hands in each webcam frame. A pinch is the thumb-to-index distance divided by hand size, so it works at any distance from the camera. Two thresholds, on below 0.25 and off above 0.40, keep it from flickering, and the pinch point is the midpoint between the thumb and index fingertips.' },
+      { title: 'Arm, stretch, and place', text: 'A small state machine runs the rectangle. Starting both pinches within 80 pixels arms it, pulling past a 130-pixel diagonal makes it appear with the pinches as opposite corners, and letting go leaves it in place. Pinching both hands again grabs it, and squeezing it below 85 pixels removes it.' },
+      { title: 'Snapping to shape', text: 'While stretching, width and height follow your hands separately, so the image can distort. When the shape comes within 40% of the image’s own aspect ratio, it locks to that ratio with the same area and center, and it unlocks once pulled more than 50% away. Smoothing on the center and size keeps the corners steady on your fingers.' },
+      { title: 'Filling the rectangle', text: 'The chosen image is resized to the rectangle, clipped at the edges of the frame, and pasted into the video. PNG transparency is blended over the camera feed, so a logo can float in the air between your hands. With no image selected, it draws a solid green square.' },
+      { title: 'Into the video call', text: 'Each finished frame is sent to OBS Virtual Camera with pyvirtualcam, so Zoom sees it as a regular webcam. The call gets a clean picture without debug overlays, and it is sent unmirrored because Zoom mirrors your self-view on its own.' },
+      { title: 'Choosing the image', text: 'A small web page that only listens on the local computer lets you click an image to use it, or drag new images in. The images folder is the source of truth, the choice is saved between runs, and the n and p keys cycle through images from the preview window.' },
+    ],
+  },
+  {
     id: 'hand-tracker',
+    category: 'computer-vision',
     number: '05',
     title: 'Hand Tracker',
     featured: false,
@@ -127,6 +158,16 @@ export const projects: Project[] = [
     links: [],
   },
 ]
+
+export const projectCategories: Record<ProjectCategory, { title: string; description: string; tags: string[] }> = {
+  'computer-vision': {
+    title: 'Computer vision',
+    description: 'Webcam projects that track hands in real time and turn gestures into controls.',
+    tags: ['Python', 'OpenCV', 'MediaPipe'],
+  },
+}
+export const engineeringProjects = projects.filter(project => !project.category)
+export const computerVisionProjects = projects.filter(project => project.category === 'computer-vision')
 
 // The homepage selection is independent of the complete project directory.
 export const featuredProjects = [

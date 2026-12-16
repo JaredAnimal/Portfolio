@@ -9,7 +9,8 @@ import { dartRobotLinks } from '../projectDetails'
 import type { BoardPart } from './CircuitScene'
 import { projectHref } from './ProjectPage'
 import type { ProjectPageId } from './ProjectPage'
-import { projects } from '../projects'
+import { computerVisionProjects, engineeringProjects, projectCategories, projects } from '../projects'
+import type { ProjectCategory } from '../projects'
 import { roles } from '../experience'
 import type { RoleId } from '../experience'
 import { pickleballProjects } from '../pickleballProjects'
@@ -21,6 +22,7 @@ export type MenuSelection =
   | { type: 'project'; id: ProjectPageId }
   | { type: 'role'; id: RoleId }
   | { type: 'pickleball-project'; id: PickleballProjectId; parent?: 'projects' | 'pickleball' }
+  | { type: 'category'; id: ProjectCategory }
 
 type Props = {
   selection: MenuSelection | null
@@ -84,20 +86,31 @@ export default function PortfolioMenu({ selection, onSelect, onClose, triggerRef
   const role = selection?.type === 'role' ? roles.find(item => item.id === selection.id) : undefined
   const projectPhoto = selection?.type === 'project' ? projectPhotos[selection.id as keyof typeof projectPhotos]?.[0] : undefined
   const pickleball = selection?.type === 'pickleball-project' || selection?.type === 'project' ? pickleballProjects.find(item => item.id === selection.id) : undefined
-  const title = selection?.type === 'part' ? titles[selection.id] : project?.title ?? role?.title ?? pickleball?.title ?? 'Dart-launching robot'
-  const parent: BoardPart | null = selection?.type === 'project' ? 'projects' : selection?.type === 'role' ? 'experience' : selection?.type === 'pickleball-project' ? selection.parent ?? 'pickleball' : null
-  const goBack = () => { if (parent && selection) { returnItem.current = selection.id; onSelect({ type: 'part', id: parent }) } }
+  const category = selection?.type === 'category' ? projectCategories[selection.id] : undefined
+  const title = selection?.type === 'part' ? titles[selection.id] : category?.title ?? project?.title ?? role?.title ?? pickleball?.title ?? 'Dart-launching robot'
+  // Grouped projects go back to their category menu; everything else goes back to its board part.
+  const parent: MenuSelection | null = selection?.type === 'project' ? (project?.category ? { type: 'category', id: project.category } : { type: 'part', id: 'projects' })
+    : selection?.type === 'category' ? { type: 'part', id: 'projects' }
+    : selection?.type === 'role' ? { type: 'part', id: 'experience' }
+    : selection?.type === 'pickleball-project' ? { type: 'part', id: selection.parent ?? 'pickleball' } : null
+  const parentLabel = parent?.type === 'category' ? projectCategories[parent.id].title.toLowerCase() : parent?.id
+  const goBack = () => { if (parent && selection) { returnItem.current = selection.id; onSelect(parent) } }
 
   return <dialog id="portfolio-menu" ref={dialogRef} className="board-dialog" aria-labelledby="board-story-title" onCancel={event => { event.preventDefault(); onClose() }} onClick={event => { if (event.target === event.currentTarget) onClose() }}>
     {selection && <div className="board-story submenu-story">
       <button type="button" className="board-story-close" aria-label="Close story" onClick={onClose}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button>
-      {parent ? <button type="button" className="submenu-back" onClick={goBack} aria-label={`Back to ${parent}`}><Arrow back />Back to {parent}</button> : <BrandMark className="board-story-mark" />}
+      {parent ? <button type="button" className="submenu-back" onClick={goBack} aria-label={`Back to ${parentLabel}`}><Arrow back />Back to {parentLabel}</button> : <BrandMark className="board-story-mark" />}
       <h2 id="board-story-title" tabIndex={-1}>{title}</h2>
 
       {selection.type === 'part' && selection.id === 'projects' && <>
         <p>Engineering projects. Choose a project for details, results, and links.</p>
         <a className="text-link" href="#/projects" onClick={onClose}>View all projects <Arrow /></a>
-        <div className="submenu-list">{projects.map(item => <Choice key={item.id} id={item.id} title={item.title} description={item.tags.join(' · ')} onClick={() => onSelect({ type: 'project', id: item.id })} />)}<Choice id="dart-robot" title="Dart-launching robot" description="Robotics · Mechanical design" onClick={() => onSelect({ type: 'project', id: 'dart-robot' })} /></div>
+        <div className="submenu-list"><Choice id="computer-vision" title={projectCategories['computer-vision'].title} description={projectCategories['computer-vision'].tags.join(' · ')} onClick={() => onSelect({ type: 'category', id: 'computer-vision' })} />{engineeringProjects.map(item => <Choice key={item.id} id={item.id} title={item.title} description={item.tags.join(' · ')} onClick={() => onSelect({ type: 'project', id: item.id })} />)}<Choice id="dart-robot" title="Dart-launching robot" description="Robotics · Mechanical design" onClick={() => onSelect({ type: 'project', id: 'dart-robot' })} /></div>
+      </>}
+      {selection.type === 'category' && category && <>
+        <p>{category.description} Choose a project for details, results, and links.</p>
+        <div className="submenu-list" data-category-menu={selection.id}>{computerVisionProjects.map(item => <Choice key={item.id} id={item.id} title={item.title} description={item.tags.join(' · ')} onClick={() => onSelect({ type: 'project', id: item.id })} />)}</div>
+        <a className="text-link" href="#/projects" onClick={onClose}>View all projects <Arrow /></a>
       </>}
       {selection.type === 'part' && selection.id === 'experience' && <>
         <p>Teaching, data analysis, and technical support. Choose a role to see the work behind it.</p>
@@ -118,7 +131,7 @@ export default function PortfolioMenu({ selection, onSelect, onClose, triggerRef
       {selection.type === 'part' && selection.id === 'resume' && <><p>My education, technical experience, current projects, and activities in one place.</p><p>UCLA Computer Engineering · Expected June 2029<br />Active Secret Clearance · Sponsored by the Department of the Navy</p><a className="button button-primary board-resume-download" href={RESUME} download>Download my résumé <Arrow /></a></>}
 
       {selection.type === 'project' && !pickleball && <>
-        {projectPhoto ? <Photo photo={projectPhoto} className={`submenu-media ${selection.id === 'sunflower' ? 'submenu-sunflower-photo' : 'submenu-supplied-photo'}`} /> : <PlaceholderArt kind={project?.id ?? 'dart-robot'} label={title} className="submenu-media" />}
+        {projectPhoto ? <Photo photo={projectPhoto} className={`submenu-media ${selection.id === 'sunflower' ? 'submenu-sunflower-photo' : 'submenu-supplied-photo'}`} /> : project?.category ? null : <PlaceholderArt kind={project?.id ?? 'dart-robot'} label={title} className="submenu-media" />}
         {project ? <><p className="submenu-status">{project.status}</p><p>{project.overview}</p><ul className="submenu-details">{project.contributions.map(item => <li key={item.title}><strong>{item.title}.</strong> {item.text}</li>)}</ul><Tags values={project.tags} /></> : <p>I built a dart-launching robot. See the district innovation showcase for the project presentation.</p>}
         {project && <ProjectMetrics metrics={project.metrics} />}
         <ProjectLinks links={project?.links ?? dartRobotLinks} />

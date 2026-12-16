@@ -53,7 +53,8 @@ export default function ProjectPage({ projectId, onOpenMenu }: Props) {
   const overview = project?.overview ?? pickleball?.overview ?? 'I built a dart-launching robot. See the district innovation showcase for the project presentation.'
   const links = project?.links ?? pickleball?.links ?? dartRobotLinks
   const metrics = project?.metrics ?? pickleball?.metrics ?? []
-  const related = projectId === 'pilight' ? projects.find(item => item.id === 'line-follower') : projects.find(item => item.id === 'pilight')
+  const isComputerVision = project?.category === 'computer-vision'
+  const related = isComputerVision ? projects.find(item => item.category === 'computer-vision' && item.id !== projectId) : projectId === 'pilight' ? projects.find(item => item.id === 'line-follower') : projects.find(item => item.id === 'pilight')
 
   return <main id="main" className="project-page">
     <article className="project-page-inner page-width">
@@ -68,7 +69,7 @@ export default function ProjectPage({ projectId, onOpenMenu }: Props) {
       <ProjectLinks links={links} /><ProjectMetrics metrics={metrics} />
 
       {projectId === 'pilight' ? <VideoSlideshow /> : leadPhoto ? <figure className={`project-page-photo project-page-photo-wide project-page-photo-real ${projectId === 'sunflower' ? 'sunflower-lead-figure' : projectId === 'wind-turbine' ? 'project-page-supplied-lead wind-turbine-lead-figure' : 'project-page-supplied-lead'}`}><Photo photo={leadPhoto} className={projectId === 'sunflower' ? 'project-page-photo-lead sunflower-crop' : 'project-page-photo-natural'} loading="eager" /><figcaption><span>{leadPhoto.caption}</span></figcaption></figure>
-        : !pickleball && <PhotoSpace projectId={projectId as ProjectKind | 'dart-robot'} title={title} number="01" caption="PROJECT OVERVIEW" wide />}
+        : !pickleball && !isComputerVision && <PhotoSpace projectId={projectId as ProjectKind | 'dart-robot'} title={title} number="01" caption="PROJECT OVERVIEW" wide />}
 
       <section className={projectId === 'line-follower' ? 'project-page-overview project-page-overview--pid' : 'project-page-overview'} aria-labelledby="project-overview-title">
         <div><h2 id="project-overview-title">Overview</h2></div>
@@ -76,13 +77,13 @@ export default function ProjectPage({ projectId, onOpenMenu }: Props) {
         {projectId === 'line-follower' && <ProjectVideo video={latestPidCarVideo} />}
       </section>
 
-      {projectId === 'hand-tracker' && <section className="project-page-demo" aria-labelledby="hand-tracker-demo-title"><div className="project-page-section-head"><h2 id="hand-tracker-demo-title">Demo</h2></div><figure className="project-page-photo"><div className="project-page-demo-slot" data-demo-video-slot="" role="img" aria-label="Hand Tracker demo video coming soon" /><figcaption><span>DEMO VIDEO</span></figcaption></figure></section>}
+      {isComputerVision && <section className="project-page-demo" aria-labelledby="project-demo-title"><div className="project-page-section-head"><h2 id="project-demo-title">Demo</h2></div><figure className="project-page-photo"><div className="project-page-demo-slot" data-demo-video-slot="" role="img" aria-label={`${title} demo video coming soon`} /><figcaption><span>DEMO VIDEO</span></figcaption></figure></section>}
 
-      {project && <section className="project-page-contributions" aria-labelledby="project-focus-title"><div className="project-page-section-head"><h2 id="project-focus-title">{projectId === 'hand-tracker' ? 'How it works' : 'Design and implementation'}</h2></div><div className="project-page-contribution-grid">{project.contributions.map((contribution, index) => <section key={contribution.title}><span className="project-page-contribution-number">0{index + 1}</span><h3>{contribution.title}</h3><p>{contribution.text}</p></section>)}</div></section>}
+      {project && <section className="project-page-contributions" aria-labelledby="project-focus-title"><div className="project-page-section-head"><h2 id="project-focus-title">{isComputerVision ? 'How it works' : 'Design and implementation'}</h2></div><div className="project-page-contribution-grid">{project.contributions.map((contribution, index) => <section key={contribution.title}><span className="project-page-contribution-number">0{index + 1}</span><h3>{contribution.title}</h3><p>{contribution.text}</p></section>)}</div></section>}
       {pickleball && <section className="project-page-implementation" aria-labelledby="project-implementation-title"><h2 id="project-implementation-title">Implementation</h2><ul>{pickleball.details.map(detail => <li key={detail}>{detail}</li>)}</ul></section>}
 
       {galleryPhotos ? galleryPhotos.length > 0 && <div className={`project-page-photo-grid ${projectId === 'sunflower' ? 'project-page-photo-grid--sunflower' : projectId === 'pilight' ? 'project-page-photo-grid--portrait' : 'project-page-photo-grid--supplied'}`} role="group" aria-label={`${title} ${projectId === 'sunflower' ? 'photo' : 'image'} gallery`}>{galleryPhotos.map(photo => <figure className="project-page-photo project-page-photo-real" key={photo.id}><Photo photo={photo} className={projectId === 'sunflower' ? 'project-page-photo-detail' : 'project-page-photo-natural'} /><figcaption><span>{photo.caption}</span></figcaption></figure>)}</div>
-        : !pickleball && projectId !== 'wind-turbine' && <div className="project-page-photo-grid"><PhotoSpace projectId={projectId as ProjectKind | 'dart-robot'} title={title} number="02" caption="DETAIL" /><PhotoSpace projectId={projectId as ProjectKind | 'dart-robot'} title={title} number="03" caption="BUILD" /></div>}
+        : !pickleball && !isComputerVision && projectId !== 'wind-turbine' && <div className="project-page-photo-grid"><PhotoSpace projectId={projectId as ProjectKind | 'dart-robot'} title={title} number="02" caption="DETAIL" /><PhotoSpace projectId={projectId as ProjectKind | 'dart-robot'} title={title} number="03" caption="BUILD" /></div>}
 
       {projectId === 'wind-turbine' && <div className="project-page-photo-grid project-page-photo-grid--supplied" role="group" aria-label="Wind turbine video gallery">{windTurbineVideos.map(video => <ProjectVideo key={video.src} video={video} />)}</div>}
 
