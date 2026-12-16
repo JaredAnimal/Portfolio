@@ -33,12 +33,12 @@ function LinkedInIcon() { return <svg viewBox="0 0 24 24" fill="currentColor" ar
 type PortfolioRoute = ProjectPageId | 'index' | null
 function readProjectRoute(): PortfolioRoute {
   if (/^#\/projects\/?$/.test(window.location.hash)) return 'index'
-  const match = window.location.hash.match(/^#\/projects\/(brightlight|pilight|music-matrix|line-follower|dart-robot|sunflower|wind-turbine|reservation-bot|reservation-sharing)\/?$/)
+  const match = window.location.hash.match(/^#\/projects\/(brightlight|pilight|music-matrix|hand-tracker|line-follower|dart-robot|sunflower|wind-turbine|reservation-bot|reservation-sharing)\/?$/)
   if (match) return (['brightlight', 'music-matrix'].includes(match[1]) ? 'pilight' : match[1]) as ProjectPageId
   return window.location.hash.startsWith('#/projects/') ? 'index' : null
 }
 function projectMenuSelection(id: ProjectPageId): MenuSelection {
-  return pickleballProjects.some(item => item.id === id) ? { type: 'pickleball-project', id: id as PickleballProjectId, parent: 'projects' } : { type: 'project', id }
+  return pickleballProjects.some(item => item.id === id) ? { type: 'pickleball-project', id: id as PickleballProjectId, parent: 'pickleball' } : { type: 'project', id }
 }
 function Home({ onSelectPart, onOpenProject, onOpenRole }: { onSelectPart: (part: BoardPart) => void; onOpenProject: (id: ProjectPageId) => void; onOpenRole: (id: RoleId) => void }) {
   return <main id="main">

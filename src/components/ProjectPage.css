@@ -133,3 +133,7 @@
 .project-page-earlier-run .project-page-section-head { margin-bottom: 20px; }
 .project-page-earlier-run figcaption { flex-wrap: wrap; gap: 4px 12px; font-size: 11px; letter-spacing: normal; }
 .project-page-earlier-run figcaption a { text-decoration: underline; text-underline-offset: 3px; }
+
+.project-page-demo{padding-top:44px;padding-bottom:57px;border-bottom:1px solid var(--rule,#d9d9c9)}
+.project-page-demo .project-page-section-head{margin-bottom:24px}
+.project-page-demo-slot{aspect-ratio:16/9;width:100%;background:#e9e8dc;border:1px solid #dfdfcf}

@@ -95,9 +95,9 @@ export default function PortfolioMenu({ selection, onSelect, onClose, triggerRef
       <h2 id="board-story-title" tabIndex={-1}>{title}</h2>
 
       {selection.type === 'part' && selection.id === 'projects' && <>
-        <p>Engineering and pickleball projects. Choose a project for details, results, and links.</p>
+        <p>Engineering projects. Choose a project for details, results, and links.</p>
         <a className="text-link" href="#/projects" onClick={onClose}>View all projects <Arrow /></a>
-        <div className="submenu-list">{projects.map(item => <Choice key={item.id} id={item.id} title={item.title} description={item.tags.join(' · ')} onClick={() => onSelect({ type: 'project', id: item.id })} />)}<Choice id="dart-robot" title="Dart-launching robot" description="Robotics · Mechanical design" onClick={() => onSelect({ type: 'project', id: 'dart-robot' })} />{pickleballProjects.map(item => <Choice key={item.id} id={item.id} title={item.title} description={item.summary} onClick={() => onSelect({ type: 'pickleball-project', id: item.id, parent: 'projects' })} />)}</div>
+        <div className="submenu-list">{projects.map(item => <Choice key={item.id} id={item.id} title={item.title} description={item.tags.join(' · ')} onClick={() => onSelect({ type: 'project', id: item.id })} />)}<Choice id="dart-robot" title="Dart-launching robot" description="Robotics · Mechanical design" onClick={() => onSelect({ type: 'project', id: 'dart-robot' })} /></div>
       </>}
       {selection.type === 'part' && selection.id === 'experience' && <>
         <p>Teaching, data analysis, and technical support. Choose a role to see the work behind it.</p>

@@ -7,8 +7,11 @@ import './SourceCodeViewer.css'
 type Token = { text: string; kind?: string }
 
 // Highlight text only: supplied source is never evaluated or inserted as HTML.
-function highlight(source: string): Token[] {
-  const pattern = /(\/\/[^\r\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(async|await|bool|break|case|catch|char|class|const|constexpr|continue|default|double|else|false|finally|float|for|function|if|include|int|let|namespace|new|null|nullptr|pragma|private|public|return|sizeof|static|static_assert|struct|switch|template|throw|true|try|typedef|typename|typeof|undefined|unsigned|using|void|volatile|while|uint8_t|uint16_t|uint32_t|size_t)\b|(\b(?:0x[\da-fA-F]+|\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)[fFuUlL]*\b)/g
+const cLikePattern = /(\/\/[^\r\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(async|await|bool|break|case|catch|char|class|const|constexpr|continue|default|double|else|false|finally|float|for|function|if|include|int|let|namespace|new|null|nullptr|pragma|private|public|return|sizeof|static|static_assert|struct|switch|template|throw|true|try|typedef|typename|typeof|undefined|unsigned|using|void|volatile|while|uint8_t|uint16_t|uint32_t|size_t)\b|(\b(?:0x[\da-fA-F]+|\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)[fFuUlL]*\b)/g
+const pythonPattern = /(#[^\r\n]*)|((?:[rRbBfF]{0,2})(?:"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\r\n])*"|'(?:\\.|[^'\\\r\n])*'))|\b(and|as|break|class|continue|def|elif|else|except|False|finally|for|from|if|import|in|is|lambda|None|not|or|pass|raise|return|True|try|while|with|yield)\b|(\b(?:0x[\da-fA-F]+|\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)\b)/g
+
+function highlight(source: string, python = false): Token[] {
+  const pattern = python ? pythonPattern : cLikePattern
   const tokens: Token[] = []
   let cursor = 0
   for (const match of source.matchAll(pattern)) {
@@ -24,7 +27,7 @@ export default function SourceCodeViewer({ sourceId, onClose }: { sourceId: Sour
   const project = sourceProjects[sourceId]
   const [activeFile, setActiveFile] = useState(0)
   const file = project.files[activeFile]
-  const tokens = highlight(file.content)
+  const tokens = highlight(file.content, file.language === 'Python')
   const lineCount = file.content.trimEnd().split('\n').length
   const lineNumbers = Array.from({ length: lineCount }, (_, index) => index + 1).join('\n')
   const dialogRef = useRef<HTMLDialogElement>(null)

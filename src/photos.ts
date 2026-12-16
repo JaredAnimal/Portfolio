@@ -18,6 +18,7 @@ import dartWiring from './assets/photos/dart-robot/robot-wiring.jpg'
 import districtShowcase from './assets/photos/dart-robot/district-showcase.png'
 import dartFlowSimulation from './assets/photos/dart-robot/dart-flow-simulation.jpg'
 import launchAngleChart from './assets/photos/dart-robot/launch-angle-chart.png'
+import earthTexture from './assets/photos/hand-tracker/earth-texture.jpg'
 import underwaterRobotics from './assets/photos/experience/underwater-robotics.jpg'
 import navyShips from './assets/photos/experience/navy-ships.jpg'
 import uclaWebPortals from './assets/photos/experience/ucla-web-portals.jpg'
@@ -75,6 +76,7 @@ export const dartRobotPhotos: PortfolioPhoto[] = [
 ]
 
 export const projectPhotos: Partial<Record<ProjectKind | 'dart-robot', PortfolioPhoto[]>> = {
+  'hand-tracker': [{ id: 'hand-tracker-earth', subject: 'hand-tracker', src: earthTexture, width: 2048, height: 1024, caption: 'Earth map wrapped onto the globe', alt: 'Flat world map of the earth from space, with snow-covered northern continents, green and desert landmasses, dark blue oceans, and Antarctica along the bottom; Hand Tracker wraps it onto a 3D globe.' }],
   'wind-turbine': [{ id: 'wind-turbine-main', subject: 'wind-turbine', src: windTurbine, width: 1024, height: 768, caption: 'Wind turbine test setup', alt: 'A wind turbine with blue-and-white blades beside an electronics box and a wind-speed sensor on a test stand indoors.' }],
   pilight: [musicMatrixSpectrumPhoto],
   'line-follower': lineFollowerPhotos,

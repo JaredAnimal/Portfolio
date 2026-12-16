@@ -11,6 +11,7 @@ const boardParts = ['projects', 'experience', 'transcript', 'about', 'pickleball
 const roleTitles = ['Student Teacher', 'Student Trainee (SSEP)', 'IT Specialist']
 const pickleballProjects = ['Picklebot reservation bot', 'Reservation-sharing website']
 const additionalProjects = [
+  { title: 'Hand Tracker', path: '#/projects/hand-tracker' },
   { title: 'Dart-launching robot', path: '#/projects/dart-robot' },
   { title: 'USS Sunflower', path: '#/projects/sunflower' },
   { title: pickleballProjects[0], path: '#/projects/reservation-bot' },
@@ -18,6 +19,8 @@ const additionalProjects = [
   { title: 'Wind turbine', path: '#/projects/wind-turbine' },
 ]
 const allProjects = [...projects, ...additionalProjects]
+// Pickleball projects stay on the projects page but appear only in the pickleball menu.
+const menuProjects = allProjects.filter(project => !pickleballProjects.includes(project.title))
 const featuredProjects = allProjects.filter(project => ['#/projects/dart-robot', '#/projects/wind-turbine'].includes(project.path))
 const supersededClaims = /\b(?:Underwater ROV|Raspberry Pi|Arduino Uno|UNO|Minim|Java)\b/i
 const homeHeading = /Curiosity,\s*wired\s*into\s*practice\./
@@ -38,6 +41,7 @@ async function expectLoadedMedia(page: Page, expectedKinds: string[]) {
     pickleball: /pickleball|paddles?|court/i,
     sunflower: /USS Sunflower|workshop|pool|camera/i,
     'wind-turbine': /wind turbine|blades|generator/i,
+    'hand-tracker': /earth|world map|globe/i,
   }
   for (let index = 0; index < expectedKinds.length; index++) {
     const slot = slots.nth(index)
@@ -231,7 +235,7 @@ test('all six board hotspots open useful menus, with project and job submenus in
     await expect(dialog).toBeVisible()
     await expect(dialog.getByRole('heading').first()).toBeVisible()
     if (part === 'projects' || part === 'experience' || part === 'pickleball') {
-      const titles = part === 'projects' ? allProjects.map(project => project.title) : part === 'experience' ? roleTitles : pickleballProjects
+      const titles = part === 'projects' ? menuProjects.map(project => project.title) : part === 'experience' ? roleTitles : pickleballProjects
       await expect(dialog.locator('button:not([aria-label="Close story"])')).toHaveCount(titles.length)
       for (const title of titles) {
         const choice = dialog.getByRole('button').filter({ hasText: title }).first()
@@ -732,7 +736,7 @@ test('the projects directory includes pickleball and wind projects with shareabl
     await expect(page.getByRole('heading', { level: 1, name: project.title, exact: true })).toBeVisible()
     await page.reload()
     await expect(page.getByRole('heading', { level: 1, name: project.title, exact: true })).toBeVisible()
-    await expect(page.getByRole('main')).not.toContainText(/(?:Demo|Build) video/i)
+    if (project.path !== '#/projects/hand-tracker') await expect(page.getByRole('main')).not.toContainText(/(?:Demo|Build) video/i)
     await page.getByRole('main').locator('a[href="#/projects"]').first().click()
     await expect(page).toHaveURL(/#\/projects$/)
   }
@@ -771,7 +775,7 @@ test('Picklebot source opens as exact text in the same page and nested dialogs r
 
   await page.setViewportSize({ width: 1440, height: 1000 })
   await page.goto('./')
-  const projectsTrigger = page.locator('[data-board-part="projects"]')
+  const projectsTrigger = page.locator('[data-board-part="pickleball"]')
   await projectsTrigger.click()
   const menu = page.locator('#portfolio-menu')
   await menu.locator('[data-menu-item="reservation-bot"]').click()
@@ -922,9 +926,35 @@ test('removed project links return to the directory and pickleball menus fit eve
     await expect(trigger).toBeFocused()
     await expectNoOverflow(page, `pickleball section at ${width}px`)
     await page.locator('[data-board-part="projects"]').click()
-    await expect(dialog.locator('[data-menu-item]')).toHaveCount(allProjects.length)
+    await expect(dialog.locator('[data-menu-item]')).toHaveCount(menuProjects.length)
+    for (const title of pickleballProjects) await expect(dialog.getByRole('button', { name: `Open ${title}`, exact: true })).toHaveCount(0)
     await expect(dialog).not.toContainText('3D-printed net base extension')
     await page.keyboard.press('Escape')
   }
 })
 
+
+test('Hand Tracker page shows the earth, how it works, its Python source, and an empty demo video space', async ({ page }) => {
+  await page.goto('./#/projects/hand-tracker')
+  const main = page.getByRole('main')
+  await expect(page.getByRole('heading', { level: 1, name: 'Hand Tracker', exact: true })).toBeVisible()
+  await expect(main).toContainText(/earth in the palm of your hands/i)
+  await expect(main.getByRole('heading', { level: 2, name: 'How it works', exact: true })).toBeVisible()
+  await expect(main).toContainText('MediaPipe')
+  await expectLoadedMedia(page, ['hand-tracker'])
+  const demo = main.locator('[data-demo-video-slot]')
+  await expect(demo).toBeVisible()
+  await expect(demo.locator('video, img, iframe')).toHaveCount(0)
+  await main.getByRole('button', { name: 'Source code', exact: true }).click()
+  const viewer = page.getByRole('dialog').filter({ has: page.locator('pre code') })
+  await expect(viewer).toBeVisible()
+  const source = await readFile(new URL('../src/assets/source/hand-tracker/main.py', import.meta.url), 'utf8')
+  expect(await viewer.locator('pre code').textContent()).toBe(source)
+  await page.keyboard.press('Escape')
+  await page.goto('./')
+  await page.locator('[data-board-part="projects"]').click()
+  const menu = page.locator('#portfolio-menu')
+  await menu.getByRole('button', { name: 'Open Hand Tracker', exact: true }).click()
+  await expect(menu.getByRole('heading', { name: 'Hand Tracker', exact: true })).toBeVisible()
+  await expect(menu.getByRole('link', { name: 'Read full project story', exact: true })).toHaveAttribute('href', '#/projects/hand-tracker')
+})

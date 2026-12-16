@@ -62,7 +62,7 @@ export default function ProjectPage({ projectId, onOpenMenu }: Props) {
         {onOpenMenu && <button type="button" className="project-page-menu-button" onClick={() => onOpenMenu(projectId)} aria-haspopup="dialog">Project menu <Arrow /></button>}
       </nav>
       <header className="project-page-header">
-        <div className="project-page-title-group"><p className="project-page-kicker">{pickleball ? `PICKLEBALL / ${pickleball.kind}` : project?.eyebrow ?? 'ROBOTICS'}</p><h1>{title}</h1></div>
+        <div className="project-page-title-group"><p className="project-page-kicker">{pickleball ? `PICKLEBALL / ${pickleball.kind}` : project?.eyebrow ?? 'ROBOTICS'}</p><h1>{title}</h1>{projectId === 'hand-tracker' && <p className="project-page-lead">The earth in the palm of your hands.</p>}</div>
         <dl className="project-page-metadata"><div><dt>STATUS</dt><dd><span className="project-page-status-dot" />{status}</dd></div><div><dt>WORKING WITH</dt><dd className="project-page-tags">{tags.map(tag => <span key={tag}>{tag}</span>)}</dd></div></dl>
       </header>
       <ProjectLinks links={links} /><ProjectMetrics metrics={metrics} />
@@ -76,7 +76,9 @@ export default function ProjectPage({ projectId, onOpenMenu }: Props) {
         {projectId === 'line-follower' && <ProjectVideo video={latestPidCarVideo} />}
       </section>
 
-      {project && <section className="project-page-contributions" aria-labelledby="project-focus-title"><div className="project-page-section-head"><h2 id="project-focus-title">Design and implementation</h2></div><div className="project-page-contribution-grid">{project.contributions.map((contribution, index) => <section key={contribution.title}><span className="project-page-contribution-number">0{index + 1}</span><h3>{contribution.title}</h3><p>{contribution.text}</p></section>)}</div></section>}
+      {projectId === 'hand-tracker' && <section className="project-page-demo" aria-labelledby="hand-tracker-demo-title"><div className="project-page-section-head"><h2 id="hand-tracker-demo-title">Demo</h2></div><figure className="project-page-photo"><div className="project-page-demo-slot" data-demo-video-slot="" role="img" aria-label="Hand Tracker demo video coming soon" /><figcaption><span>DEMO VIDEO</span></figcaption></figure></section>}
+
+      {project && <section className="project-page-contributions" aria-labelledby="project-focus-title"><div className="project-page-section-head"><h2 id="project-focus-title">{projectId === 'hand-tracker' ? 'How it works' : 'Design and implementation'}</h2></div><div className="project-page-contribution-grid">{project.contributions.map((contribution, index) => <section key={contribution.title}><span className="project-page-contribution-number">0{index + 1}</span><h3>{contribution.title}</h3><p>{contribution.text}</p></section>)}</div></section>}
       {pickleball && <section className="project-page-implementation" aria-labelledby="project-implementation-title"><h2 id="project-implementation-title">Implementation</h2><ul>{pickleball.details.map(detail => <li key={detail}>{detail}</li>)}</ul></section>}
 
       {galleryPhotos ? galleryPhotos.length > 0 && <div className={`project-page-photo-grid ${projectId === 'sunflower' ? 'project-page-photo-grid--sunflower' : projectId === 'pilight' ? 'project-page-photo-grid--portrait' : 'project-page-photo-grid--supplied'}`} role="group" aria-label={`${title} ${projectId === 'sunflower' ? 'photo' : 'image'} gallery`}>{galleryPhotos.map(photo => <figure className="project-page-photo project-page-photo-real" key={photo.id}><Photo photo={photo} className={projectId === 'sunflower' ? 'project-page-photo-detail' : 'project-page-photo-natural'} /><figcaption><span>{photo.caption}</span></figcaption></figure>)}</div>

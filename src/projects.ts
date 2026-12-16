@@ -1,7 +1,7 @@
 import { dartRobotLinks } from './projectDetails'
 import type { ProjectLink, ProjectMetric } from './projectDetails'
 
-export type ProjectKind = 'pilight' | 'line-follower' | 'sunflower' | 'wind-turbine'
+export type ProjectKind = 'hand-tracker' | 'pilight' | 'line-follower' | 'sunflower' | 'wind-turbine'
 
 export interface Project {
   id: ProjectKind
@@ -20,6 +20,32 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    id: 'hand-tracker',
+    number: '05',
+    title: 'Hand Tracker',
+    featured: false,
+    eyebrow: 'Computer vision',
+    subtitle: 'The earth in the palm of your hands.',
+    summary: 'A computer vision program that puts the earth in the palm of your hands: a webcam tracks both hands, and gestures move, resize, and spin a 3D globe.',
+    tags: ['Python', 'OpenCV', 'MediaPipe', 'NumPy', 'Computer vision'],
+    status: 'Prototype',
+    metrics: [
+      { caption: 'Hands tracked', value: '2' },
+      { caption: 'Landmarks per hand', value: '21' },
+      { caption: 'Top spin speed', value: '1,000°/s' },
+    ],
+    links: [{ label: 'Source code', source: 'hand-tracker' }],
+    overview: 'Hand Tracker puts the earth in the palm of your hands. A webcam feed is mirrored like a selfie camera, MediaPipe finds both hands, and a 3D earth is drawn on top of the video. Close your right hand into a fist to grab the globe and drag it, pinch with both hands and pull apart to resize it, and tilt your open left hand to spin it. Everything runs live in Python with OpenCV, MediaPipe, and NumPy, with no game engine or 3D library.',
+    contributions: [
+      { title: 'Finding the hands', text: 'A background thread reads the webcam so the main loop never waits on the camera. Each frame is flipped, shrunk to 640 pixels wide, and passed to MediaPipe’s hand landmarker in video mode, which returns 21 landmarks for up to two hands. The program relabels left and right for the mirrored view and falls back to screen position if both hands get the same label.' },
+      { title: 'Reading the gestures', text: 'Each hand is reduced to a few numbers. The palm center is the average of five base points. Pinch is the thumb-to-index distance divided by hand size, so it works near or far from the camera. Roll is the angle from the wrist to the middle knuckle, and a fist is when at least three fingertips are closer to the wrist than their middle joints.' },
+      { title: 'Gestures to controls', text: 'A right fist drags the earth, keeping the offset from where it was grabbed so it never snaps to your palm. Pinching both hands resizes it relative to the spread at the start of the pinch. Tilting the open left hand past a 10° dead zone sets the spin speed, an upright hand brakes, and lowering the hand lets the earth coast down like a fling. Holding both fists for three seconds resets everything.' },
+      { title: 'Drawing a 3D earth', text: 'The globe is rendered from a flat world map without a 3D engine. Every pixel inside the circle is mapped once to a point on a sphere. Each frame, those points are rotated by the spin and a fixed 15° tilt, converted to latitude and longitude, and looked up in the map with OpenCV’s remap. Precomputed lighting, a blue atmosphere at the edge, and a soft alpha mask blend it into the video.' },
+      { title: 'Smooth and steady', text: 'Hand positions, pinch, and roll pass through per-hand smoothing filters so jitter doesn’t shake the globe. Pinch uses two thresholds, on below 0.25 and off above 0.40, so it doesn’t flicker at the edge, and a fist never counts as a pinch.' },
+      { title: 'Frame-rate independent', text: 'All motion is scaled by the time since the last frame, so the earth moves the same at 15 or 30 frames per second. Speeds ease toward their targets exponentially, and a long hiccup is capped so the earth never teleports.' },
+    ],
+  },
   {
     id: 'pilight',
     number: '01',
