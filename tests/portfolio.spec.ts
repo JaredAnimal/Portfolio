@@ -454,14 +454,14 @@ test('home and each clickable job preserve current education, clearance, activit
   await expect(teacher).toContainText(/underwater robotics/i)
   const navy = page.locator('#experience .experience-row').filter({ hasText: 'Student Trainee (SSEP)' })
   await expect(navy).toContainText(/U\.S\. Navy/)
-  await expect(navy).toContainText(/Jun(?:e)?\.? 2026\s*[—–-]\s*Sep(?:tember)?\.? 2026/i)
+  await expect(navy).toContainText(/Jun(?:e)?\.? 2026\s*[—–-]\s*Present/i)
   await expect(navy).toContainText(/hardware.failure data/i)
   const admissions = page.locator('#experience .experience-row').filter({ hasText: 'IT Specialist' })
   await expect(admissions).toContainText(/UCLA Undergraduate Admissions/)
   await expect(admissions).toContainText(/Sep(?:tember)?\.? 2025\s*[—–-]\s*Jun(?:e)?\.? 2026/i)
   const facts: Record<string, RegExp[]> = {
     'Student Teacher': [/Sep(?:tember)?\.? 2026\s*[—–-]\s*Present/i, /underwater robotics/i, /soldering/i],
-    'Student Trainee (SSEP)': [/Jun(?:e)?\.? 2026\s*[—–-]\s*Sep(?:tember)?\.? 2026/i, /hardware.failure data/i, /U\.S\. Navy/],
+    'Student Trainee (SSEP)': [/Jun(?:e)?\.? 2026\s*[—–-]\s*Present/i, /hardware.failure data/i, /U\.S\. Navy/],
     'IT Specialist': [/Sep(?:tember)?\.? 2025\s*[—–-]\s*Jun(?:e)?\.? 2026/i, /100.*workstations/i, /Undergraduate Admissions/],
   }
   const roleSubjects: Record<string, string> = { 'Student Teacher': 'teaching', 'Student Trainee (SSEP)': 'navy', 'IT Specialist': 'admissions' }
